@@ -1,0 +1,319 @@
+/* =====================================================
+   سفر با سوره لقمان — Modern Islamic Design
+   ===================================================== */
+
+/* ---------- 1. متغیرها ---------- */
+:root {
+  --green-900: #072a22;
+  --green-800: #0b3b30;
+  --green-700: #115043;
+  --green-100: #dcebe4;
+  --gold-500: #c9a255;
+  --gold-400: #d9b86c;
+  --gold-200: #efdcae;
+  --gold-text: #7a5a18;
+  --cream: #f8f2e4;
+  --white: #fffdf8;
+  --ink: #1d2b27;
+  --muted: #5a6b65;
+  --danger: #9d2f2f;
+  --success: #17684a;
+  --radius: 22px;
+  --radius-small: 12px;
+  --shadow: 0 10px 30px rgba(7, 42, 34, .08);
+  --shadow-hover: 0 18px 42px rgba(7, 42, 34, .15);
+  --font: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+  --font-arabic: "Amiri Quran", "Amiri", "Traditional Arabic", "Noto Naskh Arabic", serif;
+  --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80' fill='none' stroke='%23c9a255' stroke-opacity='.22'%3E%3Cpath d='M20 20h40v40H20zM40 12l28 28-28 28-28-28zM0 40h12M68 40h12M40 0v12M40 68v12'/%3E%3C/svg%3E");
+  --star: polygon(50% 0, 61% 15%, 79% 10%, 80% 29%, 98% 35%, 87% 50%, 98% 65%, 80% 71%, 79% 90%, 61% 85%, 50% 100%, 39% 85%, 21% 90%, 20% 71%, 2% 65%, 13% 50%, 2% 35%, 20% 29%, 21% 10%, 39% 15%);
+}
+
+/* ---------- 2. پایه ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font);
+  line-height: 1.9;
+  color: var(--ink);
+  background: var(--cream);
+}
+main { flex: 1; }
+main:focus { outline: none; }
+h1, h2, h3 { line-height: 1.5; margin: 0 0 .6rem; color: var(--green-800); }
+h1 { font-size: clamp(1.7rem, 4vw, 2.5rem); font-weight: 800; }
+h2 { font-size: 1.35rem; }
+h3 { font-size: 1.1rem; }
+p { margin: 0 0 .9rem; }
+a { color: var(--green-700); }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--gold-500); outline-offset: 3px; }
+
+.container { width: min(1120px, 100% - 2rem); margin-inline: auto; }
+.narrow { max-width: 760px; }
+.section { padding-block: 2.2rem; }
+.skip-link { position: absolute; top: -100px; right: 1rem; background: var(--white); padding: .5rem 1rem; z-index: 100; border-radius: var(--radius-small); }
+.skip-link:focus { top: .5rem; }
+
+/* ---------- 3. دکمه‌ها ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-height: 44px;
+  padding: .45rem 1.3rem;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  background: transparent;
+  transition: transform .2s, box-shadow .2s, background-color .2s;
+}
+.btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: var(--shadow); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-gold { background: linear-gradient(135deg, var(--gold-200), var(--gold-500)); color: var(--green-900); }
+.btn-green { background: var(--green-800); color: var(--white); }
+.btn-green:hover:not(:disabled) { background: var(--green-700); }
+.btn-outline { border-color: var(--gold-500); color: var(--green-800); background: var(--white); }
+.btn-danger { border-color: var(--danger); color: var(--danger); background: var(--white); }
+.btn-small { min-height: 38px; padding: .25rem 1rem; font-size: .88rem; }
+.btn-large { min-height: 54px; padding-inline: 2.6rem; font-size: 1.1rem; }
+.btn-block { width: 100%; }
+.btn-row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.text-link { font-weight: 700; }
+
+/* ---------- 4. هدر و منو ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(7, 42, 34, .96);
+  border-bottom: 1px solid rgba(217, 184, 108, .35);
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 70px; }
+.logo { display: flex; align-items: center; gap: .6rem; color: var(--gold-200); font-weight: 800; font-size: 1.1rem; text-decoration: none; white-space: nowrap; }
+.logo-mark { width: 30px; height: 30px; background: var(--gold-400); clip-path: var(--star); }
+.main-nav { display: flex; align-items: center; gap: .2rem; }
+.main-nav > a:not(.btn) { color: var(--cream); text-decoration: none; padding: .35rem .7rem; border-radius: 999px; font-size: .92rem; }
+.main-nav > a:not(.btn):hover { background: rgba(255, 255, 255, .08); }
+.main-nav > a[aria-current="page"] { background: rgba(217, 184, 108, .2); color: var(--gold-200); }
+.main-nav .btn { margin-inline-start: .6rem; }
+.menu-toggle { display: none; width: 46px; height: 46px; background: none; border: 1px solid rgba(217, 184, 108, .5); border-radius: var(--radius-small); cursor: pointer; padding: 11px; }
+.menu-toggle span { display: block; height: 2px; background: var(--gold-200); margin: 4px 0; border-radius: 2px; transition: transform .25s, opacity .25s; }
+.menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+/* ---------- 5. Hero و سرصفحه ---------- */
+.hero, .page-head {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  color: var(--cream);
+  background: var(--pattern), radial-gradient(ellipse at 50% 0%, var(--green-700), var(--green-900) 75%);
+}
+.hero { padding-block: clamp(3.5rem, 10vw, 7rem); }
+.hero-glow {
+  position: absolute;
+  inset: -30% 10% auto;
+  height: 85%;
+  background: radial-gradient(ellipse, rgba(239, 220, 174, .32), transparent 65%);
+  animation: glow 7s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.hero-content { position: relative; animation: rise .8s ease both; }
+.hero-star { width: 62px; height: 62px; margin: 0 auto 1rem; clip-path: var(--star); background: linear-gradient(135deg, var(--gold-200), var(--gold-500)); }
+.hero h1 { color: var(--white); font-size: clamp(2.2rem, 8vw, 4.4rem); text-shadow: 0 0 36px rgba(217, 184, 108, .45); }
+.hero-text { font-size: clamp(1.05rem, 2.5vw, 1.35rem); }
+.eyebrow { color: var(--gold-400); font-weight: 700; margin: 0; }
+.slogan { display: inline-block; border-block: 1px solid rgba(217, 184, 108, .5); padding: .3rem 1rem; color: var(--gold-200); margin-bottom: 2rem; }
+.slogan + .btn { display: flex; width: fit-content; margin-inline: auto; }
+.page-head { padding-block: 2.4rem 1.8rem; border-bottom: 3px solid var(--gold-500); }
+.page-head h1 { color: var(--gold-200); }
+.page-head p { margin: 0; }
+
+/* ---------- 6. کارت‌ها ---------- */
+.card {
+  background: var(--white);
+  border: 1px solid rgba(201, 162, 85, .25);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: clamp(1.1rem, 3vw, 1.7rem);
+}
+a.card, button.card { transition: transform .25s, box-shadow .25s, border-color .25s; }
+a.card:hover, button.card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); border-color: var(--gold-500); }
+.section-title { text-align: center; margin-bottom: 1.6rem; }
+.section-title::after { content: ""; display: block; width: 18px; height: 18px; margin: .4rem auto 0; background: var(--gold-500); clip-path: var(--star); }
+.intro-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1.2rem; }
+.stat-card { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.stat-number { font-size: 5rem; font-weight: 800; line-height: 1.2; color: var(--gold-text); }
+.stat-label { font-weight: 700; margin-bottom: .5rem; }
+
+.month-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+.month-card { display: block; position: relative; text-decoration: none; color: inherit; text-align: center; }
+.month-card.is-active { border: 2px solid var(--gold-500); }
+.month-num {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto .7rem;
+  background: var(--green-800);
+  color: var(--gold-200);
+  clip-path: var(--star);
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+.badge { display: inline-block; font-size: .76rem; font-weight: 700; padding: .05rem .7rem; border-radius: 999px; background: var(--green-100); color: var(--green-800); }
+.badge-gold { background: var(--gold-200); color: var(--green-900); }
+.badge-sample { background: #fbe9c6; color: #6d4a05; border: 1px dashed #a9791c; }
+
+/* مسیر تصویری */
+.journey { list-style: none; padding: 0; margin: 0 auto; max-width: 880px; position: relative; }
+.journey::before { content: ""; position: absolute; inset-block: 0; right: 50%; border-right: 3px dashed var(--gold-500); }
+.journey li { position: relative; width: calc(50% - 2.2rem); margin-bottom: 1.5rem; }
+.journey li:nth-child(even) { margin-right: calc(50% + 2.2rem); }
+.journey li::after { content: ""; position: absolute; top: 2.2rem; left: -3.1rem; width: 30px; height: 30px; background: var(--green-800); clip-path: var(--star); }
+.journey li:nth-child(even)::after { left: auto; right: -3.1rem; }
+
+/* ---------- 7. آیات ---------- */
+.toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; }
+.grow { flex: 1 1 260px; }
+.field { display: flex; flex-direction: column; gap: .25rem; margin-bottom: .8rem; min-width: 0; }
+.toolbar .field { margin: 0; }
+.field > span { font-weight: 700; font-size: .9rem; }
+input, select, textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: .45rem .9rem;
+  border: 1.5px solid #d8cfb8;
+  border-radius: var(--radius-small);
+  background: var(--white);
+}
+textarea { resize: vertical; }
+input[type="file"] { padding: .55rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.chip { min-height: 40px; padding: .25rem 1rem; border: 1.5px solid #d8cfb8; border-radius: 999px; background: var(--white); cursor: pointer; font-size: .88rem; }
+.chip[aria-pressed="true"], .chip[aria-selected="true"] { background: var(--green-800); border-color: var(--green-800); color: var(--gold-200); }
+.result-count { color: var(--muted); margin: 1rem 0; }
+.verse-stack { display: grid; gap: 1.2rem; }
+.verse-card { scroll-margin-top: 90px; }
+.verse-head { display: flex; align-items: center; justify-content: space-between; gap: .8rem; flex-wrap: wrap; }
+.verse-number { display: grid; place-items: center; width: 52px; height: 52px; background: var(--gold-200); clip-path: var(--star); font-weight: 800; color: var(--green-900); }
+.arabic { font-family: var(--font-arabic); font-size: clamp(1.5rem, 4vw, 2.1rem); line-height: 2.4; text-align: center; color: var(--green-900); white-space: pre-wrap; overflow-wrap: anywhere; }
+.translation { font-size: 1.06rem; line-height: 2.2; white-space: pre-wrap; overflow-wrap: anywhere; }
+.placeholder { border: 2px dashed #bda877; border-radius: var(--radius-small); background: #fbf6e9; color: #6b5a30; text-align: center; padding: .9rem; margin-block: .8rem; font-size: .92rem; }
+.message-box { border-right: 4px solid var(--gold-500); background: var(--cream); border-radius: var(--radius-small); padding: .8rem 1rem; margin-block: 1rem; }
+.message-box p { margin: .3rem 0 0; white-space: pre-wrap; }
+.verse-actions { justify-content: space-between; }
+.verse-detail { max-width: 820px; margin-inline: auto; }
+.daily { text-align: center; max-width: 820px; margin-inline: auto; background: var(--pattern), var(--white); }
+.daily .btn-row { justify-content: center; }
+
+/* ---------- 8. حکمت‌ها ---------- */
+.topic-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+.topic-card { text-align: center; cursor: pointer; width: 100%; }
+.topic-card[aria-pressed="true"] { background: var(--green-800); border-color: var(--gold-500); }
+.topic-card[aria-pressed="true"] strong, .topic-card[aria-pressed="true"] span { color: var(--gold-200); }
+.topic-card strong { display: block; font-size: 1.15rem; color: var(--green-800); }
+.topic-card span { display: block; font-size: .86rem; color: var(--muted); }
+.topic-card .topic-icon { width: 46px; height: 46px; margin: 0 auto .6rem; clip-path: var(--star); background: linear-gradient(135deg, var(--gold-200), var(--gold-500)); }
+.topic-detail { margin-top: 1.5rem; scroll-margin-top: 90px; animation: rise .4s ease both; }
+.related { display: grid; gap: .8rem; margin-top: 1rem; }
+.related-item { border: 1px solid #e5dbc1; border-radius: var(--radius-small); padding: 1rem; }
+
+/* ---------- 9. مسابقه ---------- */
+.quiz-status { display: flex; justify-content: space-between; gap: .6rem; flex-wrap: wrap; font-weight: 700; }
+.progress { height: 10px; border-radius: 99px; background: var(--green-100); overflow: hidden; margin-block: .7rem 1.2rem; }
+.progress > i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold-500), var(--green-700)); transition: width .3s; }
+.timer.is-low { color: var(--danger); }
+.options { display: grid; gap: .7rem; margin-block: 1rem; }
+.option { text-align: right; width: 100%; min-height: 52px; padding: .6rem 1rem; border: 1.5px solid #d8cfb8; border-radius: var(--radius-small); background: var(--white); cursor: pointer; transition: border-color .2s, transform .2s; }
+.option:hover:not(:disabled) { border-color: var(--gold-500); transform: translateX(-4px); }
+.option:disabled { cursor: default; }
+.option.is-correct { background: #dff2e7; border-color: var(--success); font-weight: 700; }
+.option.is-wrong { background: #f9e1e1; border-color: var(--danger); }
+.feedback { min-height: 2rem; font-weight: 700; }
+.score-big { font-size: 3.6rem; font-weight: 800; color: var(--gold-text); text-align: center; line-height: 1.4; }
+.center { text-align: center; }
+.center .btn-row { justify-content: center; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+th, td { padding: .6rem .5rem; border-bottom: 1px solid #e8dfc8; text-align: right; }
+
+/* ---------- 10. دیوار ---------- */
+.wall-layout { display: grid; grid-template-columns: 360px 1fr; gap: 1.5rem; align-items: start; }
+.wall-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .6rem; margin-bottom: 1rem; }
+.wall-head h2 { margin: 0; }
+.wall-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; }
+.wall-item { display: flex; flex-direction: column; gap: .4rem; animation: rise .4s ease both; overflow-wrap: anywhere; }
+.wall-item p { margin: 0; white-space: pre-wrap; }
+.wall-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .4rem; font-size: .84rem; color: var(--muted); }
+.hint, .counter { font-size: .84rem; color: var(--muted); }
+.form-error { color: var(--danger); font-weight: 700; min-height: 1.4rem; margin-bottom: .4rem; }
+.empty { grid-column: 1 / -1; text-align: center; color: var(--muted); }
+
+/* ---------- 11. مدیریت ---------- */
+.notice { background: #fff4d6; border: 1.5px solid #b8891f; border-radius: var(--radius-small); padding: 1rem; margin-bottom: 1.2rem; }
+.admin-tabs { margin-bottom: 1.2rem; }
+.admin-list { display: grid; gap: .8rem; margin-top: 1rem; }
+.admin-row { border: 1px solid #e5dbc1; border-radius: var(--radius-small); padding: 1rem; overflow-wrap: anywhere; }
+.form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 1rem; }
+code { direction: ltr; unicode-bidi: embed; background: var(--cream); padding: .05rem .35rem; border-radius: 6px; }
+.ltr { direction: ltr; text-align: left; }
+
+/* ---------- 12. پاورقی و پیام موقت ---------- */
+.site-footer { background: var(--green-900); color: var(--cream); border-top: 3px solid var(--gold-500); padding-block: 1.5rem; margin-top: 2rem; }
+.footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.footer-inner p { margin: 0; }
+.footer-inner nav { display: flex; flex-wrap: wrap; gap: 1.2rem; }
+.footer-inner a { color: var(--gold-200); }
+.toast { position: fixed; bottom: 1.2rem; right: 50%; transform: translate(50%, 20px); width: max-content; max-width: calc(100% - 2rem); background: var(--green-900); color: var(--cream); border: 1px solid var(--gold-500); border-radius: var(--radius-small); padding: .6rem 1.2rem; opacity: 0; visibility: hidden; transition: .25s; z-index: 80; }
+.toast.is-visible { opacity: 1; visibility: visible; transform: translate(50%, 0); }
+
+/* ---------- 13. انیمیشن ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+@keyframes glow { from { opacity: .55; transform: scale(.95); } to { opacity: 1; transform: scale(1.08); } }
+.reveal { animation: rise .6s ease backwards; }
+.month-grid > :nth-child(2), .topic-grid > :nth-child(2) { animation-delay: .1s; }
+.month-grid > :nth-child(3), .topic-grid > :nth-child(3) { animation-delay: .2s; }
+
+/* ---------- 14. واکنش‌گرایی ---------- */
+@media (max-width: 1000px) {
+  .menu-toggle { display: block; }
+  .main-nav { display: none; position: absolute; top: 100%; inset-inline: 0; flex-direction: column; align-items: stretch; background: var(--green-900); padding: 1rem; border-bottom: 2px solid var(--gold-500); max-height: calc(100vh - 70px); overflow-y: auto; }
+  .main-nav.is-open { display: flex; }
+  .main-nav > a:not(.btn) { padding: .65rem 1rem; }
+  .main-nav .btn { margin: .6rem 0 0; }
+  .topic-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 760px) {
+  .intro-grid, .month-grid, .wall-layout, .form-grid { grid-template-columns: 1fr; }
+  .journey::before { right: 14px; }
+  .journey li, .journey li:nth-child(even) { width: auto; margin-right: 48px; }
+  .journey li::after, .journey li:nth-child(even)::after { left: auto; right: -48px; }
+}
+@media (max-width: 460px) {
+  .topic-grid { grid-template-columns: 1fr; }
+  .logo { font-size: .98rem; }
+  .verse-actions .btn { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* پخش‌کننده بخش‌ها */
+.month-audio-stack { display: grid; gap: .8rem; margin-top: 1rem; }
+.month-audio { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem; padding-block: 1rem; }
+
+.basmala-card { text-align: center; margin-bottom: 1.2rem; background: var(--pattern), var(--white); }
+.basmala-card p { margin: 0; }
+
+[data-view="verses"] #verseDetail:not([hidden]) { cursor: e-resize; }
+[data-view="verses"] #verseDetail a, [data-view="verses"] #verseDetail button { cursor: pointer; }

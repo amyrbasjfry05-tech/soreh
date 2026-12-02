@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>پنل مدیریت | سفر با سوره لقمان</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Vazirmatn:wght@300;400;500;700;800&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="admin">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span>پنل مدیریت</span>
+      </a>
+      <a class="btn btn-gold btn-small" href="index.html">بازگشت به سایت</a>
+    </div>
+  </header>
+
+  <main class="container section">
+    <div class="notice" role="note">
+      <strong>این پنل امنیت ندارد و فقط ساختار اولیه است.</strong>
+      هر کسی می‌تواند این صفحه را باز کند. تغییرات فقط در همین مرورگر ذخیره می‌شوند و روی سایت دیگران اثری ندارند.
+      برای انتشار تغییرات، از زبانه «خروجی و انتشار» استفاده کنید. امنیت واقعی با احراز هویت و قوانین دسترسی در سرور (مثلاً Supabase Auth و RLS) فراهم می‌شود.
+    </div>
+    <div class="chips admin-tabs" id="adminTabs" role="tablist" aria-label="بخش‌های مدیریت"></div>
+    <div id="adminPanel"></div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
