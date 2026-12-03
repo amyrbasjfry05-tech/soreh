@@ -674,11 +674,11 @@
         h("p", {}, verse.msg)),
       tafBox,
       h("div", { class: "btn-row verse-actions" },
-        h("button", { type: "button", class: "btn btn-outline btn-small", disabled: verse.n === 1, onclick: () => go(verse.n - 1) }, "→ آیه قبلی"),
+        single && h("button", { type: "button", class: "btn btn-outline btn-small", disabled: verse.n === 1, onclick: () => go(verse.n - 1) }, "→ آیه قبلی"),
         playButton(verse),
         playButton(verse, "translation"),
         !single && h("a", { class: "btn btn-outline btn-small", href: `#/verses/${verse.n}` }, "مطالعه تکی"),
-        h("button", { type: "button", class: "btn btn-outline btn-small", disabled: verse.n === TOTAL_VERSES, onclick: () => go(verse.n + 1) }, "آیه بعدی ←")),
+        single && h("button", { type: "button", class: "btn btn-outline btn-small", disabled: verse.n === TOTAL_VERSES, onclick: () => go(verse.n + 1) }, "آیه بعدی ←")),
       h("div", { class: "btn-row verse-actions" },
         playButton(verse, "recitation", true),
         h("button", { type: "button", class: "btn btn-outline btn-small", "aria-expanded": "false", onclick: (e) => { tafBox.hidden = !tafBox.hidden; e.currentTarget.setAttribute("aria-expanded", String(!tafBox.hidden)); } }, "تفسیر"),
@@ -770,6 +770,83 @@
       h("p", {}, h("strong", {}, "پیام آیه: "), verse.msg),
       h("div", { class: "btn-row" }, playButton(verse), playButton(verse, "translation"),
         h("a", { class: "btn btn-outline btn-small", href: `#/verses/${verse.n}` }, "مشاهده آیه"))));
+  }
+
+  /* صفحه تلاوت: فقط متن عربی؛ با پخش صوت، آیه جاری رنگی می‌شود و صفحه خودکار اسکرول می‌کند */
+  const Recite = {
+    audio: null, month: 0, playing: false, cur: 0, els: {}, btn: null, status: null, follow: true,
+    stop() {
+      if (this.audio) { this.audio.pause(); this.audio = null; }
+      this.playing = false; this.paintBtn();
+    },
+    paintBtn() { if (this.btn) { this.btn.textContent = this.playing ? "⏸ توقف تلاوت" : "▶ پخش تلاوت"; this.btn.setAttribute("aria-pressed", String(this.playing)); } },
+    highlight(n) {
+      if (n === this.cur) return;
+      if (this.els[this.cur]) this.els[this.cur].classList.remove("is-current");
+      this.cur = n;
+      const el = this.els[n];
+      if (!el) return;
+      el.classList.add("is-current");
+      if (this.status) this.status.textContent = n ? `آیه ${faNum(n)} از ${faNum(TOTAL_VERSES)}` : "بسم الله";
+      if (this.follow) el.scrollIntoView({ block: "center", behavior: "smooth" });
+      if (n) Progress.markUpTo(n);
+    },
+    play(n) {
+      const m = monthOf(n);
+      this.stop();
+      this.month = m.id;
+      this.startMonth(m, (Content.times("recitation")[n] || [0])[0]);
+    },
+    startMonth(m, at) {
+      const src = (MONTH_AUDIO[m.id] || {}).recitation;
+      if (!src) { toast("فایل صوتی این بخش هنوز اضافه نشده است."); return; }
+      const audio = new Audio(src);
+      audio.playbackRate = Prefs.speed;
+      this.audio = audio; this.playing = true; this.paintBtn();
+      audio.addEventListener("loadedmetadata", () => { audio.currentTime = at; }, { once: true });
+      audio.addEventListener("timeupdate", () => {
+        if (this.audio !== audio) return;
+        const times = Content.times("recitation");
+        let cur = m.id === 1 ? 0 : m.from - 1;
+        for (let n = m.from; n <= m.to; n++) { const t = times[n]; if (t && audio.currentTime >= t[0] - 0.05) cur = n; }
+        this.highlight(cur);
+      });
+      audio.addEventListener("ended", () => {
+        if (this.audio !== audio) return;
+        const next = MONTHS.find((x) => x.id === m.id + 1);
+        if (next) this.startMonth(next, 0); else { this.stop(); toast("تلاوت سوره به پایان رسید."); }
+      });
+      audio.addEventListener("error", () => { if (this.audio === audio) { this.stop(); toast("پخش صوت ممکن نشد. اتصال اینترنت یا ذخیره صوت‌ها را بررسی کنید."); } });
+      audio.play().catch(() => { if (this.audio === audio) { this.stop(); toast("پخش صوت ممکن نشد."); } });
+    },
+    skip(delta) {
+      const n = Math.min(TOTAL_VERSES, Math.max(1, (this.cur || 1) + delta));
+      this.play(n);
+    },
+  };
+
+  function renderRecite() {
+    Recite.els = {}; Recite.cur = -1;
+    const root = $("#reciteText");
+    Recite.btn = h("button", { type: "button", class: "btn btn-green", "aria-pressed": "false",
+      onclick: () => { if (Recite.playing) Recite.stop(); else Recite.play(Recite.cur > 0 ? Recite.cur : 1); } });
+    Recite.status = h("span", { class: "hint", role: "status" }, "آماده پخش");
+    const follow = h("label", { class: "chip-check" }, h("input", { type: "checkbox", checked: true, onchange: (e) => { Recite.follow = e.target.checked; } }), " دنبال کردن خودکار");
+    $("#reciteControls").replaceChildren(Recite.btn,
+      h("button", { type: "button", class: "btn btn-outline btn-small", onclick: () => Recite.skip(-1) }, "→ آیه قبل"),
+      h("button", { type: "button", class: "btn btn-outline btn-small", onclick: () => Recite.skip(1) }, "آیه بعد ←"),
+      follow, Recite.status);
+    Recite.paintBtn();
+    const basmala = h("p", { class: "arabic recite-verse recite-basmala", lang: "ar" }, "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم");
+    Recite.els[0] = basmala;
+    root.replaceChildren(basmala, ...Array.from({ length: TOTAL_VERSES }, (_, i) => {
+      const n = i + 1, v = Content.verse(n);
+      const p = h("p", { class: "arabic recite-verse", lang: "ar", tabindex: "0", role: "button", "aria-label": `پخش از آیه ${n}`,
+        onclick: () => Recite.play(n), onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); Recite.play(n); } } },
+        v.ar + " ", h("span", { class: "ayah-end", "aria-hidden": "true" }, "﴿" + faNum(n) + "﴾"));
+      Recite.els[n] = p;
+      return p;
+    }));
   }
 
   function renderTafsir(param) {
@@ -1421,6 +1498,7 @@
     verses: { title: "آرشیو آیات", render: renderVerses },
     wisdom: { title: "حکمت‌های لقمان", render: renderWisdom },
     quiz:   { title: "مسابقه قرآنی", render: () => Quiz.renderStart() },
+    recite: { title: "تلاوت", render: renderRecite },
     tafsir: { title: "تفسیر نور", render: renderTafsir },
     wall:   { title: "دیوار حکمت‌ها", render: renderWallList },
   };
@@ -1431,12 +1509,14 @@
   }
 
   let firstRoute = true;
+  let lastRoute = {};
   function route() {
     const [pathPart, queryPart] = location.hash.replace(/^#\/?/, "").split("?");
     const [rawName, param] = pathPart.split("/");
     const name = Object.prototype.hasOwnProperty.call(ROUTES, rawName) ? rawName : "home";
     Player.stop();
     Quiz.stop();
+    Recite.stop();
     closeMenu();
     $$(".view").forEach((v) => { v.hidden = v.dataset.view !== name; });
     $$("[data-route]").forEach((a) => {
@@ -1444,8 +1524,11 @@
       else a.removeAttribute("aria-current");
     });
     document.title = name === "home" ? "سفر با سوره لقمان" : `${ROUTES[name].title} | سفر با سوره لقمان`;
-    window.scrollTo({ top: 0, behavior: "instant" });
+    const stepping = name === "verses" && param && lastRoute.name === "verses" && lastRoute.param;
+    if (!stepping) window.scrollTo({ top: 0, behavior: "instant" });
     ROUTES[name].render(param, new URLSearchParams(queryPart || ""));
+    if (stepping) { const card = $(".verse-detail"); if (card) card.scrollIntoView({ block: "start", behavior: "instant" }); }
+    lastRoute = { name, param };
     if (!firstRoute) $("#main").focus({ preventScroll: true });
     firstRoute = false;
   }
