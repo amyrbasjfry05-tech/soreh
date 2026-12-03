@@ -382,3 +382,14 @@ code { direction: ltr; unicode-bidi: embed; background: var(--cream); padding: .
 .tafsir-item summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
 .tafsir-item .arabic { margin: .4rem 0; }
 .tafsir-month { margin-bottom: 1.5rem; }
+
+/* ===== صفحه تلاوت ===== */
+.recite-controls { position: sticky; top: 64px; z-index: 5; display: flex; flex-wrap: wrap; gap: .5rem .8rem; align-items: center; }
+.recite-text { text-align: center; padding: 1.2rem; }
+.recite-verse { margin: 0; padding: .6rem .8rem; border-radius: 12px; cursor: pointer; transition: background .25s; }
+.recite-basmala { cursor: default; }
+.recite-verse:hover { background: #f6f0dc; }
+.recite-verse.is-current { background: #fde9a8; box-shadow: inset 0 0 0 2px #d3a92b; }
+.ayah-end { color: var(--gold-600, #b08a1e); font-size: .8em; white-space: nowrap; }
+.chip-check { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; }
+@media (max-width: 760px) { .recite-controls { top: 56px; } }
