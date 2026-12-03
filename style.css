@@ -393,3 +393,16 @@ code { direction: ltr; unicode-bidi: embed; background: var(--cream); padding: .
 .ayah-end { color: var(--gold-600, #b08a1e); font-size: .8em; white-space: nowrap; }
 .chip-check { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; }
 @media (max-width: 760px) { .recite-controls { top: 56px; } }
+
+/* ===== نشان کردن آیه، تکرار، حالت شب ===== */
+.star-btn { margin-inline-start: auto; background: none; border: 0; font-size: 1.7rem; line-height: 1; cursor: pointer; color: var(--gold-text); min-width: 44px; min-height: 44px; border-radius: 50%; }
+.star-btn:hover { background: var(--gold-200); }
+.star-btn[aria-pressed="true"] { color: var(--gold-500); }
+.recite-select { min-height: 44px; padding: .3rem .6rem; border: 1px solid #c9bf9f; border-radius: 10px; font: inherit; background: #fff; }
+[data-view="recite"].recite-night { background: #0d1714; }
+.recite-night .page-head { background: #0a1210; }
+.recite-night .recite-text, .recite-night .recite-controls { background: #14211d; color: #f1e6c4; border-color: #24362f; }
+.recite-night .recite-verse:hover { background: #1c2e28; }
+.recite-night .recite-verse.is-current { background: #3b3417; box-shadow: inset 0 0 0 2px #c9a255; }
+.recite-night .recite-select { background: #1c2e28; color: #f1e6c4; border-color: #2d443b; }
+.recite-night .hint { color: #b9c7bf; }
