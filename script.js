@@ -495,11 +495,11 @@
 
   /* خلاصه پیام‌های تفسیر نور به قلم خودمان؛ هر آیه که نوشته شد این‌جا اضافه می‌شود: {1: "..."} */
   const TAFSIR_NOOR = {
-    1: ["هدایت و ارشاد باید بر پایه حکمت باشد؛ قرآن کتابی حکیمانه است.", "قرآن خودِ هدایت و رحمت است و در راهنمایی کمبودی ندارد.", "راهنمایی باید با مهربانی و محبت همراه باشد."],
-    2: ["نیکوکاران برای پذیرفتن حق آمادگی دارند؛ قرآن هدایت و رحمت را به آن‌ها می‌رساند."],
-    3: ["نماز و زکات از هم جدا نیستند؛ هم رابطه با خدا و هم رابطه با مردم لازم است.", "نماز و زکات باید رفتار همیشگی باشد.", "اسلام دینی جامع است: تکلیف بدنی (نماز)، مالی (زکات) و قلبی (یقین)."],
-    4: ["این ارزش‌ها وقتی کامل است که با ایمان به قیامت همراه باشد.", "نیکوکار واقعی هم به نیازهای مادی مردم توجه دارد و هم به معنویت."],
-    5: ["نیکوکاران از هدایت پروردگارشان بهره‌مندند و توفیق کار خیر لطف خداست.", "نماز و زکات زمینه استفاده از هدایت قرآن را فراهم می‌کند.", "رستگاری مخصوص کسانی است که اهل نماز، زکات و یقین به آخرت باشند."],
+    1: ["حروف مقطعه مثل «الم» در بیشتر سوره‌ها (۲۴ مورد از ۲۹ سوره) با سخن از عظمت قرآن همراه است؛ شاید اشاره به این است که قرآن از همین حروف الفبای در دسترس شما ساخته شده، اما کسی نمی‌تواند مانندش را بیاورد."],
+  2: ["هدایت و ارشاد باید بر پایه حکمت باشد؛ آیات قرآن همه محکم و حکیمانه‌اند.", "برخلاف نویسندگان که از کاستی‌های کتابشان عذرخواهی می‌کنند، خدا کتاب خود را «حکیم» و بی‌نقص معرفی می‌کند."],
+  3: ["قرآن عین هدایت و رحمت است و در راهنمایی هیچ کمبودی ندارد.", "راهنمایی باید با مهربانی و محبت همراه باشد.", "نیکوکاران آمادگی پذیرش حق را دارند؛ قرآن برای متقین هدایت، برای مؤمنان هدایت و بشارت و برای نیکوکاران هدایت و رحمت است."],
+  4: ["نماز و زکات از هم جدا نیستند و باید رفتار همیشگی باشند؛ نماز جامع کمالات معنوی و زکات جبران کاستی‌های مادی است.", "اسلام دینی جامع است: تکلیف بدنی (نماز)، مالی (زکات) و قلبی (یقین).", "ارتباط با خدا و مردم همراه با ایمان به قیامت ارزش دارد؛ نیکوکار هم به مسائل اقتصادی توجه دارد و هم به معنوی."],
+  5: ["نیکوکاران از هدایت پروردگارشان بهره‌مندند و توفیق کار خیر لطف خداست.", "نماز و زکات زمینه استفاده از هدایت قرآن را فراهم می‌کند.", "رستگاری مخصوص کسانی است که اهل نماز، زکات و یقین به آخرت باشند."],
     6: ["هزینه کردن برای مبارزه فرهنگی با حق قدیمی است؛ هر چه در برابر حکمت باشد سرگرمیِ بازدارنده از کمال است.", "مخالفان راه خدا به جای منطق، سراغ سخن بی‌پایه می‌روند و خرید ابزار لهو نشانه نادانی است.", "کسانی که حق را مسخره می‌کنند، عذابی خوارکننده دارند؛ کیفر متناسب با عمل نشانه عدالت است.", "از مجلس و سخن باطل دوری کنیم."],
     7: ["شنیدن سخن باطل آمادگی پذیرش حق را از انسان می‌گیرد.", "روحیه تکبر مانع پذیرش حقیقت است؛ بعضی با هر زبانی آیات را بشنوند باز تسلیم نمی‌شوند.", "کسی که حق را نمی‌پذیرد مانند کسی است که گوشش سنگین است؛ قرآن برای تفهیم از مثال و تشبیه استفاده می‌کند."],
     8: ["بهشت مخصوص اهل ایمان و عمل صالح است و شرط بهره‌مندی از لطف الهی، ایمان همراه عمل است.", "تحقیرِ مستکبران با بشارت‌های الهی برای مؤمنان جبران می‌شود."],
@@ -544,11 +544,21 @@
 
   const monthOf = (n) => MONTHS.find((m) => n >= m.from && n <= m.to);
 
+  /* آیه‌های نشان‌شده (ستاره) */
+  const Saved = {
+    list() { return new Set(Store.get("saved", [])); },
+    has(n) { return this.list().has(n); },
+    toggle(n) { const r = this.list(); if (r.has(n)) r.delete(n); else r.add(n); Store.set("saved", [...r]); return r.has(n); },
+  };
+  const repeatLabel = (v) => (v === 0 ? "∞" : `${faNum(v)}×`);
+  const REPEATS = [1, 3, 5, 10, 0];
+
   /* ================= 5. اجزای مشترک ================= */
   /* ترجیحات خواننده: سرعت پخش و اندازه خط (فقط در همین مرورگر) */
   const Prefs = {
     speed: Number(Store.get("speed", 1)) || 1,
     fs: Number(Store.get("fs", 1)) || 1,
+    repeat: Number(Store.get("repeat", 1)),   // تعداد دفعات پخش هر آیه؛ ۰ یعنی بی‌نهایت
     apply() {
       document.documentElement.style.setProperty("--fs", String(this.fs));
       if (Player.audio) Player.audio.playbackRate = this.speed;
@@ -588,8 +598,14 @@
       audio.addEventListener("error", fail);
       if (range) {
         const [start, end] = range;
+        let played = 1;
+        const single = meta && meta.n && !meta.month;   // تکرار فقط برای پخش تک‌آیه
         audio.addEventListener("loadedmetadata", () => { audio.currentTime = start; }, { once: true });
-        audio.addEventListener("timeupdate", () => { if (end && audio.currentTime >= end && this.audio === audio) this.stop(); });
+        audio.addEventListener("timeupdate", () => {
+          if (this.audio !== audio || !end || audio.currentTime < end) return;
+          if (single && (Prefs.repeat === 0 || played < Prefs.repeat)) { played += 1; audio.currentTime = start; return; }
+          this.stop();
+        });
       }
       if (meta) {
         if (meta.n) Progress.markUpTo(meta.n);
@@ -667,7 +683,14 @@
       h("div", { class: "verse-head" },
         h("span", { class: "verse-number", "aria-hidden": "true" }, faNum(verse.n)),
         h(single ? "h2" : "h3", {}, `آیه ${faNum(verse.n)}`),
-        h("span", { class: "badge" }, `${month.ordinal}: ${month.title}`)),
+        h("span", { class: "badge" }, `${month.ordinal}: ${month.title}`),
+        (() => {
+          const star = h("button", { type: "button", class: "star-btn" });
+          const paint = () => { const on = Saved.has(verse.n); star.textContent = on ? "★" : "☆"; star.setAttribute("aria-pressed", String(on)); star.setAttribute("aria-label", on ? "حذف از آیه‌های نشان‌شده" : "نشان کردن آیه"); star.title = star.getAttribute("aria-label"); };
+          star.addEventListener("click", () => { Saved.toggle(verse.n); paint(); if (archive.saved && !single) renderArchiveList(); });
+          paint();
+          return star;
+        })()),
       verseText(verse),
       h("div", { class: "message-box" },
         h("strong", {}, "پیام آیه (برگرفته از تفسیر نور) "),
@@ -774,7 +797,7 @@
 
   /* صفحه تلاوت: فقط متن عربی؛ با پخش صوت، آیه جاری رنگی می‌شود و صفحه خودکار اسکرول می‌کند */
   const Recite = {
-    audio: null, month: 0, playing: false, cur: 0, els: {}, btn: null, status: null, follow: true,
+    audio: null, month: 0, playing: false, cur: 0, rep: { n: 0, count: 0 }, els: {}, btn: null, status: null, follow: true,
     stop() {
       if (this.audio) { this.audio.pause(); this.audio = null; }
       this.playing = false; this.paintBtn();
@@ -797,7 +820,8 @@
       this.month = m.id;
       this.startMonth(m, (Content.times("recitation")[n] || [0])[0]);
     },
-    startMonth(m, at) {
+    startMonth(m, at, keepRep) {
+      if (!keepRep) this.rep = { n: 0, count: 0 };
       const src = (MONTH_AUDIO[m.id] || {}).recitation;
       if (!src) { toast("فایل صوتی این بخش هنوز اضافه نشده است."); return; }
       const audio = new Audio(src);
@@ -809,10 +833,19 @@
         const times = Content.times("recitation");
         let cur = m.id === 1 ? 0 : m.from - 1;
         for (let n = m.from; n <= m.to; n++) { const t = times[n]; if (t && audio.currentTime >= t[0] - 0.05) cur = n; }
+        const rep = this.rep;
+        if (rep.n && cur === rep.n + 1 && cur <= m.to && (Prefs.repeat === 0 || rep.count < Prefs.repeat) && times[rep.n]) {
+          rep.count += 1; audio.currentTime = times[rep.n][0]; return;   // تکرار آیه قبل
+        }
+        if (cur !== rep.n) this.rep = { n: cur, count: 1 };
         this.highlight(cur);
       });
       audio.addEventListener("ended", () => {
         if (this.audio !== audio) return;
+        const rep = this.rep, times = Content.times("recitation");
+        if (rep.n === m.to && times[rep.n] && (Prefs.repeat === 0 || rep.count < Prefs.repeat)) {   // تکرار آخرین آیه بخش
+          this.rep = { n: rep.n, count: rep.count + 1 }; this.startMonth(m, times[rep.n][0], true); return;
+        }
         const next = MONTHS.find((x) => x.id === m.id + 1);
         if (next) this.startMonth(next, 0); else { this.stop(); toast("تلاوت سوره به پایان رسید."); }
       });
@@ -831,11 +864,18 @@
     Recite.btn = h("button", { type: "button", class: "btn btn-green", "aria-pressed": "false",
       onclick: () => { if (Recite.playing) Recite.stop(); else Recite.play(Recite.cur > 0 ? Recite.cur : 1); } });
     Recite.status = h("span", { class: "hint", role: "status" }, "آماده پخش");
+    const repSel = h("select", { class: "recite-select", "aria-label": "تکرار هر آیه", onchange: (e) => { Prefs.repeat = Number(e.target.value); Store.set("repeat", Prefs.repeat); } },
+      ...REPEATS.map((v) => h("option", { value: String(v), selected: Prefs.repeat === v }, v === 1 ? "بدون تکرار" : `تکرار هر آیه ${repeatLabel(v)}`)));
+    const section = $('[data-view="recite"]');
+    const night = Store.get("night", false);
+    section.classList.toggle("recite-night", night);
+    const nightBtn = h("button", { type: "button", class: "btn btn-outline btn-small", "aria-pressed": String(night), "aria-label": "حالت شب", title: "حالت شب",
+      onclick: (e) => { const on = section.classList.toggle("recite-night"); Store.set("night", on); e.currentTarget.setAttribute("aria-pressed", String(on)); } }, "🌙");
     const follow = h("label", { class: "chip-check" }, h("input", { type: "checkbox", checked: true, onchange: (e) => { Recite.follow = e.target.checked; } }), " دنبال کردن خودکار");
     $("#reciteControls").replaceChildren(Recite.btn,
       h("button", { type: "button", class: "btn btn-outline btn-small", onclick: () => Recite.skip(-1) }, "→ آیه قبل"),
       h("button", { type: "button", class: "btn btn-outline btn-small", onclick: () => Recite.skip(1) }, "آیه بعد ←"),
-      follow, Recite.status);
+      repSel, nightBtn, follow, Recite.status);
     Recite.paintBtn();
     const basmala = h("p", { class: "arabic recite-verse recite-basmala", lang: "ar" }, "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم");
     Recite.els[0] = basmala;
@@ -872,12 +912,14 @@
     $("#journey").replaceChildren(...MONTHS.map((m) => h("li", {}, monthCard(m))));
   }
 
-  const archive = { month: 0, query: "" };
+  const archive = { month: 0, query: "", saved: false };
 
   function renderArchiveList() {
     const q = normalize(archive.query);
     const numeric = /^\d+$/.test(q);
+    const savedSet = Saved.list();
     const list = Content.verses().filter((v) => {
+      if (archive.saved && !savedSet.has(v.n)) return false;
       if (archive.month && monthOf(v.n).id !== archive.month) return false;
       if (!q) return true;
       if (numeric) return v.n === Number(q);
@@ -892,7 +934,9 @@
         archive.month = f.id;
         if (location.hash === target) renderArchiveList(); else location.hash = target;
       },
-    }, f.label)));
+    }, f.label)),
+      h("button", { type: "button", class: "chip", "aria-pressed": String(Boolean(archive.saved)), title: "فقط آیه‌های نشان‌شده",
+        onclick: () => { archive.saved = !archive.saved; renderArchiveList(); } }, "★ نشان‌شده‌ها"));
     if (hadFocus) { const b = $('#monthFilters [aria-pressed="true"]'); if (b) b.focus(); }
     const shown = archive.month ? MONTHS.filter((m) => m.id === archive.month) : MONTHS;
     $("#monthAudio").replaceChildren(...shown.map(monthAudioBar));
@@ -977,14 +1021,22 @@
   }
 
   /** فهرست سؤال‌های یک امتحان */
+  const Wrong = {
+    list() { return new Set(Store.get("wrongQ", [])); },
+    add(t) { const r = this.list(); r.add(t); Store.set("wrongQ", [...r]); },
+    remove(t) { const r = this.list(); r.delete(t); Store.set("wrongQ", [...r]); },
+  };
+  const REVIEW_EXAM = { id: "review", part: -1, title: "مرور اشتباه‌های من", sub: "سؤال‌هایی که قبلاً غلط جواب داده‌اید" };
+
   function buildExam(exam) {
     const all = Content.questions();
+    if (exam.id === "review") { const w = Wrong.list(); return shuffle(all.filter((q) => w.has(q.text))).map(prepareQuestion); }
     const byVerse = (a, b) => (a.verse || 99) - (b.verse || 99);
     if (exam.part) return all.filter((q) => q.part === exam.part).sort(byVerse).map(prepareQuestion);
     return shuffle(MONTHS.flatMap((m) => shuffle(all.filter((q) => q.part === m.id)).slice(0, exam.perPart))).map(prepareQuestion);
   }
 
-  const examSize = (exam) => (exam.part
+  const examSize = (exam) => (exam.id === "review" ? buildExam(exam).length : exam.part
     ? Content.questions().filter((q) => q.part === exam.part).length
     : MONTHS.reduce((sum, m) => sum + Math.min(exam.perPart, Content.questions().filter((q) => q.part === m.id).length), 0));
 
@@ -1027,7 +1079,11 @@
         if (!questions.length) { error.textContent = "برای این امتحان هنوز سؤالی ثبت نشده است."; return; }
         this.start(name, exam, questions);
       };
-      const cards = EXAMS.map((exam) => {
+      const exams = Wrong.list().size ? [...EXAMS, REVIEW_EXAM] : EXAMS;
+      const cards = exams.map((exam) => {
+        if (exam.id === "review") return h("button", { type: "button", class: "card exam-card", onclick: () => begin(exam) },
+          h("strong", {}, exam.title), h("span", {}, exam.sub), h("span", {}, `${faNum(examSize(exam))} سؤال`),
+          h("span", { class: "badge" }, "بدون ثبت امتیاز"));
         const mine = scores.filter((x) => x.examId === exam.id);
         const best = mine.length ? mine.reduce((a, b) => (b.score > a.score || (b.score === a.score && b.seconds < a.seconds) ? b : a)) : null;
         return h("button", { type: "button", class: "card exam-card" + (exam.part ? "" : " exam-all"), onclick: () => begin(exam) },
@@ -1087,7 +1143,7 @@
       clearInterval(this.timer);
       const q = s.questions[s.index];
       const right = choice === q.answer;
-      if (right) s.correct += 1;
+      if (right) { s.correct += 1; Wrong.remove(q.text); } else Wrong.add(q.text);
       s.log.push({ q, choice, right });
       s.ui.options.forEach((btn, i) => {
         btn.disabled = true;
@@ -1113,7 +1169,8 @@
       };
       const wrong = s.log.filter((x) => !x.right);
       this.stop();
-      try { await DB.addScore(result); } catch (e) { toast("ذخیره امتیاز انجام نشد."); }
+      const isReview = s.exam.id === "review";
+      if (!isReview) { try { await DB.addScore(result); } catch (e) { toast("ذخیره امتیاز انجام نشد."); } }
       const review = wrong.length
         ? h("div", { class: "card", style: "margin-top:1.2rem" }, h("h3", {}, "مرور پاسخ‌های نادرست"),
             h("div", { class: "related" }, wrong.map((x) => h("div", { class: "related-item" },
@@ -1131,7 +1188,7 @@
           h("p", {}, `${faNum(result.correct)} پاسخ درست از ${faNum(result.total)} سؤال • زمان: ${formatTime(result.seconds)}`),
           h("div", { class: "btn-row" },
             h("button", { type: "button", class: "btn btn-green", onclick: () => this.renderStart() }, "امتحان دیگر"),
-            h("button", { type: "button", class: "btn btn-outline", onclick: () => printCertificate(result) }, "🎓 گواهی شرکت (چاپ)"),
+            !isReview && h("button", { type: "button", class: "btn btn-outline", onclick: () => printCertificate(result) }, "🎓 گواهی شرکت (چاپ)"),
             h("a", { class: "btn btn-outline", href: "#/verses" }, "مرور آیات"))),
         review,
         top.length ? h("div", { class: "card", style: "margin-top:1.2rem" },
@@ -1579,6 +1636,9 @@
       const step = (delta) => { Prefs.fs = Math.min(1.6, Math.max(0.8, Math.round((Prefs.fs + delta) * 10) / 10)); Store.set("fs", Prefs.fs); Prefs.apply(); paintTools(); };
       tools.replaceChildren(
         h("div", { class: "chips", role: "group", "aria-label": "سرعت پخش" }, h("strong", {}, "سرعت پخش: "), ...speeds),
+        h("div", { class: "chips", role: "group", "aria-label": "تکرار آیه" }, h("strong", {}, "تکرار آیه: "),
+          ...REPEATS.map((v) => h("button", { type: "button", class: "chip", "aria-pressed": String(Prefs.repeat === v),
+            onclick: () => { Prefs.repeat = v; Store.set("repeat", v); paintTools(); } }, v === 1 ? "بدون" : repeatLabel(v)))),
         h("div", { class: "chips", role: "group", "aria-label": "اندازه خط" }, h("strong", {}, "اندازه خط: "),
           h("button", { type: "button", class: "chip", "aria-label": "کوچک‌تر", disabled: Prefs.fs <= 0.8, onclick: () => step(-0.1) }, "A−"),
           h("button", { type: "button", class: "chip", "aria-label": "بزرگ‌تر", disabled: Prefs.fs >= 1.6, onclick: () => step(0.1) }, "A+")));
