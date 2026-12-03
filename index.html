@@ -75,6 +75,10 @@
       </div>
 
       <div class="container section">
+        <div id="khatmHome"></div>
+      </div>
+
+      <div class="container section">
         <h2 class="section-title reveal">سه ماه جشنواره</h2>
         <div class="month-grid" id="homeMonths"></div>
       </div>
@@ -94,6 +98,7 @@
         </div>
       </div>
       <div class="container section">
+        <div id="khatmPath"></div>
         <ol class="journey" id="journey"></ol>
       </div>
     </section>
@@ -107,6 +112,7 @@
         </div>
       </div>
       <div class="container section">
+        <div class="card reader-tools" id="readerTools"></div>
         <div id="verseList">
           <div class="card basmala-card">
             <p class="arabic" lang="ar">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
@@ -147,7 +153,7 @@
       <div class="page-head">
         <div class="container">
           <h1>مسابقه قرآنی</h1>
-          <p>با نام مستعار وارد شوید؛ نیازی به ثبت‌نام نیست.</p>
+          <p>با نام مستعار وارد شوید و یکی از چهار امتحان را انتخاب کنید؛ نیازی به ثبت‌نام نیست.</p>
         </div>
       </div>
       <div class="container section narrow">
@@ -186,12 +192,12 @@
           </label>
           <p class="form-error" id="wallError" role="alert"></p>
           <button type="submit" class="btn btn-green btn-block">ثبت پیام</button>
-          <p class="hint">در نسخه اولیه پیام‌ها فقط در همین مرورگر ذخیره می‌شوند و دیگران آن‌ها را نمی‌بینند.</p>
+          <p class="hint">پیام‌ها فقط در همین مرورگر ذخیره می‌شوند و دیگران آن‌ها را نمی‌بینند.</p>
         </form>
         <div>
           <div class="wall-head">
             <h2>پیام‌ها</h2>
-            <button type="button" class="btn btn-outline btn-small" id="clearTest">حذف همه پیام‌های آزمایشی</button>
+            <button type="button" class="btn btn-outline btn-small" id="clearTest">پاک کردن پیام‌های من</button>
           </div>
           <div class="wall-list" id="wallList"></div>
         </div>
@@ -205,11 +211,11 @@
       <nav aria-label="پیوندهای پایین صفحه">
         <a href="#/verses">آرشیو آیات</a>
         <a href="#/quiz">مسابقه</a>
-        <a href="admin.html">پنل مدیریت (آزمایشی)</a>
       </nav>
     </div>
   </footer>
 
+  <div id="certificate" aria-hidden="true"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="script.js"></script>
 </body>
