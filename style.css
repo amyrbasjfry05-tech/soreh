@@ -378,3 +378,7 @@ code { direction: ltr; unicode-bidi: embed; background: var(--cream); padding: .
   .verse-actions { grid-template-columns: 1fr; }
   .donut { width: 90px; height: 90px; }
 }
+.tafsir-list { margin: .5rem 0; padding-inline-start: 1.2rem; line-height: 1.9; }
+.tafsir-item summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+.tafsir-item .arabic { margin: .4rem 0; }
+.tafsir-month { margin-bottom: 1.5rem; }
