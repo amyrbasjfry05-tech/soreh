@@ -206,8 +206,8 @@ input[type="file"] { padding: .55rem; }
 .verse-card { scroll-margin-top: 90px; }
 .verse-head { display: flex; align-items: center; justify-content: space-between; gap: .8rem; flex-wrap: wrap; }
 .verse-number { display: grid; place-items: center; width: 52px; height: 52px; background: var(--gold-200); clip-path: var(--star); font-weight: 800; color: var(--green-900); }
-.arabic { font-family: var(--font-arabic); font-size: clamp(1.5rem, 4vw, 2.1rem); line-height: 2.4; text-align: center; color: var(--green-900); white-space: pre-wrap; overflow-wrap: anywhere; }
-.translation { font-size: 1.06rem; line-height: 2.2; white-space: pre-wrap; overflow-wrap: anywhere; }
+.arabic { font-family: var(--font-arabic); font-size: calc(clamp(1.5rem, 4vw, 2.1rem) * var(--fs, 1)); line-height: 2.4; text-align: center; color: var(--green-900); white-space: pre-wrap; overflow-wrap: anywhere; }
+.translation { font-size: calc(1.06rem * var(--fs, 1)); line-height: 2.2; white-space: pre-wrap; overflow-wrap: anywhere; }
 .placeholder { border: 2px dashed #bda877; border-radius: var(--radius-small); background: #fbf6e9; color: #6b5a30; text-align: center; padding: .9rem; margin-block: .8rem; font-size: .92rem; }
 .message-box { border-right: 4px solid var(--gold-500); background: var(--cream); border-radius: var(--radius-small); padding: .8rem 1rem; margin-block: 1rem; }
 .message-box p { margin: .3rem 0 0; white-space: pre-wrap; }
@@ -317,3 +317,64 @@ code { direction: ltr; unicode-bidi: embed; background: var(--cream); padding: .
 
 [data-view="verses"] #verseDetail:not([hidden]) { cursor: e-resize; }
 [data-view="verses"] #verseDetail a, [data-view="verses"] #verseDetail button { cursor: pointer; }
+
+/* ابزار خواندن */
+.reader-tools { display: flex; flex-wrap: wrap; gap: .8rem 2rem; align-items: center; margin-bottom: 1.2rem; padding-block: .8rem; }
+.reader-tools strong { align-self: center; font-size: .9rem; }
+.chip:disabled { opacity: .4; cursor: not-allowed; }
+
+/* انتخاب امتحان */
+.exam-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1.2rem; }
+.exam-card { display: flex; flex-direction: column; gap: .3rem; text-align: center; align-items: center; cursor: pointer; width: 100%; }
+.exam-card strong { font-size: 1.15rem; color: var(--green-800); }
+.exam-card span { font-size: .88rem; color: var(--muted); }
+.exam-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); border-color: var(--gold-500); }
+.exam-all { grid-column: 1 / -1; background: var(--green-800); }
+.exam-all strong, .exam-all span:not(.badge) { color: var(--gold-200); }
+@media (max-width: 760px) { .exam-grid { grid-template-columns: 1fr; } }
+
+/* گواهی چاپی */
+#certificate { display: none; }
+@media print {
+  body.printing-cert > *:not(#certificate) { display: none !important; }
+  body.printing-cert #certificate { display: block; }
+  body.printing-cert { background: #fff; }
+  .cert-frame { border: 8px double #c9a255; padding: 3rem 2rem; text-align: center; margin: 2rem; min-height: 60vh; display: flex; flex-direction: column; justify-content: center; gap: .6rem; }
+  .cert-top { color: #115043; font-weight: 700; }
+  .cert-frame h2 { font-size: 2.4rem; color: #0b3b30; }
+  .cert-name { font-size: 2.2rem; font-weight: 800; color: #7a5a18; margin: 0; }
+}
+
+/* ===== ختم لقمان، تفسیر، صوت آفلاین ===== */
+.khatm { display: flex; align-items: center; gap: 1.4rem; margin-bottom: 1.4rem; }
+.khatm-chart { flex: 0 0 auto; }
+.donut { width: 104px; height: 104px; display: block; }
+.donut-bg { fill: none; stroke: var(--cream, #f3ecd9); stroke-width: 14; }
+.donut-fg { fill: none; stroke: var(--green-600, #1f6b4f); stroke-width: 14; stroke-linecap: round; transition: stroke-dasharray .4s; }
+.donut-text { font-size: 18px; font-weight: 700; fill: var(--green-700, #17543e); font-family: inherit; }
+.khatm-body { flex: 1 1 auto; min-width: 0; }
+.khatm-body h3 { margin: 0 0 .2rem; }
+.khatm-count { margin: 0; font-size: 1.35rem; font-weight: 700; }
+.khatm-form { margin-top: .6rem; align-items: center; }
+.khatm-input { width: 6.5rem; min-height: 44px; padding: .4rem .6rem; border: 1px solid #c9bf9f; border-radius: 10px; font: inherit; text-align: center; background: #fff; }
+.tafsir-box { margin: .8rem 0; padding: .8rem 1rem; border-radius: 12px; background: #fbf6e6; border: 1px dashed #d3b86a; }
+.tafsir-box[hidden] { display: none; }
+.tafsir-box p { margin: .4rem 0; }
+.offline-row { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: .5rem .8rem; align-items: center; }
+
+/* ===== بهینه‌سازی موبایل ===== */
+@media (max-width: 760px) {
+  .btn, .chip, .btn-small { min-height: 44px; }
+  .verse-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .verse-actions > * { width: 100%; justify-content: center; text-align: center; }
+  .reader-tools { gap: .6rem; }
+  .khatm { flex-direction: column; text-align: center; }
+  .khatm-form { justify-content: center; }
+  .card { padding-inline: 1rem; }
+  .arabic { line-height: 2.2; }
+  .container { padding-inline: 1rem; }
+}
+@media (max-width: 420px) {
+  .verse-actions { grid-template-columns: 1fr; }
+  .donut { width: 90px; height: 90px; }
+}
