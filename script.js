@@ -128,8 +128,6 @@
    *   const RECITATION_TIMES = { 1: [0, 8.5], 2: [8.5, 15] };
    * ترجمه صوتی هم همین‌طور با TRANSLATION_TIMES.
    */
-  /* آیه‌هایی که زمان‌شان با گوش دادن تأیید شده است؛ بقیه تقریبی‌اند و برچسب «آزمایشی» می‌گیرند */
-  const CONFIRMED_TIMES = { recitation: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26], translation: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26] };
   const RECITATION_TIMES = {
     1: [6.34, 14.9],
     2: [14.9, 20.36],
@@ -157,14 +155,14 @@
     24: [206.99, 217.9],
     25: [217.9, 230.8],
     26: [230.8, 0],
-    27: [7.5, 30.8],
-    28: [30.8, 43.0],
-    29: [43.0, 72.0],
-    30: [72.0, 89.3],
-    31: [89.3, 109.7],
-    32: [109.7, 137.1],
-    33: [137.1, 173.6],
-    34: [173.6, 0],
+    27: [0, 19.78],
+    28: [19.78, 33.27],
+    29: [33.27, 61],
+    30: [61, 78.8],
+    31: [78.8, 97.4],
+    32: [97.5, 125.64],
+    33: [125.64, 161.09],
+    34: [161.09, 0],
   };
   const TRANSLATION_TIMES = {
     1: [7.0, 9.98],
@@ -193,14 +191,14 @@
     24: [155.5, 163.75],
     25: [164, 179.33],
     26: [179.6, 0],
-    27: [0.0, 16.7],
-    28: [16.7, 28.8],
-    29: [28.8, 53.7],
-    30: [53.7, 70.9],
-    31: [70.9, 95.3],
-    32: [95.3, 121.8],
-    33: [121.8, 148.4],
-    34: [148.4, 0],
+    27: [1.0, 17.8],
+    28: [18.4, 30.18],
+    29: [31, 52.84],
+    30: [53.4, 64.39],
+    31: [65, 86.29],
+    32: [87, 113],
+    33: [114, 141.41],
+    34: [142, 0],
   };
 
   /*
@@ -259,29 +257,51 @@
       text: "میانه‌روی در راه رفتن و پایین آوردن صدا، نمونه‌هایی از رفتار متعادل‌اند. تمرین امروز: در یک گفت‌وگوی پرهیجان آرام صحبت کن." },
   ];
 
-  /* سؤال‌های نمونه؛ answer شماره گزینه درست است (از صفر). */
-  const SAMPLE_QUESTIONS = [
-    { text: "سوره لقمان چند آیه دارد؟", options: ["۲۷", "۳۰", "۳۴", "۴۰"], answer: 2 },
-    { text: "سوره لقمان چندمین سوره قرآن است؟", options: ["۲۱", "۳۱", "۴۱", "۱۳"], answer: 1 },
-    { text: "بر اساس آیه ۳، قرآن برای چه کسانی هدایت و رحمت است؟", options: ["نیکوکاران", "ثروتمندان", "مسافران", "بازرگانان"], answer: 0 },
-    { text: "کدام آیه می‌گوید خداوند به لقمان حکمت داد؟", options: ["آیه ۶", "آیه ۱۲", "آیه ۲۰", "آیه ۲۷"], answer: 1 },
-    { text: "نخستین سفارش لقمان به فرزندش (آیه ۱۳) چیست؟", options: ["صبر در سختی‌ها", "پایین آوردن صدا", "شریک قرار ندادن برای خدا", "میانه‌روی در راه رفتن"], answer: 2 },
-    { text: "سفارش درباره پدر و مادر و یادآوری زحمت مادر در کدام آیه آمده است؟", options: ["آیه ۱۴", "آیه ۱۸", "آیه ۲۲", "آیه ۹"], answer: 0 },
-    { text: "اگر والدین انسان را به شرک وادار کنند، آیه ۱۵ چه می‌آموزد؟", options: ["قطع کامل رابطه", "پیروی نکردن در شرک و رفتار شایسته در دنیا", "پیروی در همه چیز", "بی‌احترامی به آنان"], answer: 1 },
-    { text: "در آیه ۱۶، برای نشان دادن علم دقیق خدا از چه مثالی استفاده شده است؟", options: ["قطره باران", "برگ درخت", "دانه خردل", "دانه شن"], answer: 2 },
-    { text: "کدام مورد از سفارش‌های آیه ۱۷ است؟", options: ["برپا داشتن نماز", "حج", "روزه", "سفر"], answer: 0 },
-    { text: "لقمان در کدام آیه از روی برگرداندن متکبرانه از مردم نهی می‌کند؟", options: ["آیه ۱۱", "آیه ۱۸", "آیه ۲۵", "آیه ۳۰"], answer: 1 },
-    { text: "آیه ۱۹ به چه چیزی سفارش می‌کند؟", options: ["تند راه رفتن", "بلند سخن گفتن", "سکوت همیشگی", "میانه‌روی در راه رفتن و آرام کردن صدا"], answer: 3 },
-    { text: "مثال درختانی که قلم شوند در کدام آیه آمده است؟", options: ["آیه ۱۰", "آیه ۲۰", "آیه ۲۷", "آیه ۳۴"], answer: 2 },
-    { text: "آیه ۳۱ نشانه‌های حرکت کشتی در دریا را برای چه کسانی می‌داند؟", options: ["هر شکیبای سپاسگزار", "هر ناخدای ماهر", "هر تاجر ثروتمند", "هر مسافر خسته"], answer: 0 },
-    { text: "بر اساس آیه ۳۴، کدام آگاهی ویژه خداوند معرفی شده است؟", options: ["زمان طلوع خورشید", "زمان قیامت", "تعداد روزهای سال", "نام فصل‌ها"], answer: 1 },
+  /* بانک سؤال‌ها: part = بخش (۱ تا ۳)، verse = شماره آیه. گزینه اول پاسخ درست است؛ ترتیب گزینه‌ها هنگام مسابقه تصادفی می‌شود. */
+  const QUESTIONS = [
+    { part: 1, verse: 3, text: "بر اساس آیه ۳، قرآن برای چه کسانی راهنمایی و رحمت است؟", options: ["درستکاران", "ثروتمندان", "مسافران", "دانشمندان"] },
+    { part: 1, verse: 4, text: "کدام مورد از ویژگی‌های درستکاران در آیه ۴ نیامده است؟", options: ["روزه گرفتن در همه‌ی ماه‌ها", "برپا داشتن نماز", "دادن صدقه (زکات)", "یقین به آخرت"] },
+    { part: 1, verse: 6, text: "در آیه ۶ برای گمراه کردن مردم از راه خدا، چه چیزی تهیه و توزیع می‌شود؟", options: ["محصولات مخرب فرهنگی و سخن بیهوده", "کتاب‌های درسی", "غذا و نوشیدنی", "ابزار کشاورزی"] },
+    { part: 1, verse: 7, text: "وقتی آیه‌های خدا بر آن شخص خوانده می‌شود، چه می‌کند؟", options: ["با تکبر رو برمی‌گرداند", "با دقت گوش می‌دهد", "یادداشت‌برداری می‌کند", "شاد می‌شود"] },
+    { part: 1, verse: 9, text: "طبق آیه ۹، وعده‌ی خدا چگونه است؟", options: ["راست و حق", "گاهی تغییر می‌کند", "فقط برای بعضی افراد است", "نامشخص است"] },
+    { part: 1, verse: 10, text: "در آیه ۱۰، خدا آسمان‌ها را چگونه آفریده است؟", options: ["با ستون‌هایی نامرئی", "با ستون‌های سنگی بزرگ", "بر روی کوه‌ها", "بدون هیچ نظمی"] },
+    { part: 1, verse: 12, text: "آیه‌ای که می‌گوید خدا به لقمان حکمت داد، کدام شماره است؟", options: ["۱۲", "۱۰", "۱۴", "۸"] },
+    { part: 1, verse: 12, text: "طبق آیه ۱۲، شکرگزاری به سود چه کسی است؟", options: ["خود شکرگزار", "فقط خدا", "فقط پدر و مادر", "هیچ‌کس"] },
+    { part: 1, verse: 13, text: "نخستین سفارش لقمان به پسرش (آیه ۱۳) چه بود؟", options: ["به‌جای خدا بت نپرست", "نماز بخوان", "صدایت را پایین بیاور", "صبور باش"] },
+    { part: 1, verse: 14, text: "طبق آیه ۱۴، مادر چند سال به فرزندش شیر می‌دهد؟", options: ["دو سال", "یک سال", "سه سال", "شش ماه"] },
+    { part: 2, verse: 15, text: "اگر والدین بخواهند انسان را به شرک وادار کنند، آیه ۱۵ چه می‌آموزد؟", options: ["اطاعت نکند، اما در زندگی روزمره با آنان نیکو رفتار کند", "همه‌ی دستورهایشان را بپذیرد", "با آنان قطع رابطه کند", "با آنان درگیر شود"] },
+    { part: 2, verse: 16, text: "در آیه ۱۶ لقمان برای نشان دادن آگاهی دقیق خدا از چه مثالی استفاده می‌کند؟", options: ["دانه‌ای بسیار کوچک (خردل یا ارزن)", "کوهی بزرگ", "رودی خروشان", "ستارگان آسمان"] },
+    { part: 2, verse: 17, text: "کدام مورد جزو سفارش‌های لقمان در آیه ۱۷ نیست؟", options: ["روزه گرفتن در همه‌ی روزهای سال", "برپا داشتن نماز", "امر به معروف و نهی از منکر", "صبر در برابر سختی‌ها"] },
+    { part: 2, verse: 18, text: "آیه‌ای که از روی‌برگرداندن متکبرانه از مردم و راه رفتن با سرمستی نهی می‌کند، کدام شماره است؟", options: ["۱۸", "۱۵", "۲۲", "۲۶"] },
+    { part: 2, verse: 19, text: "لقمان در آیه ۱۹ درباره‌ی صدا چه سفارشی می‌کند؟", options: ["صدایت را بالا نبر", "هرچه می‌توانی بلندتر بگو", "هرگز حرف نزن", "فقط آهسته زمزمه کن"] },
+    { part: 2, verse: 20, text: "طبق آیه ۲۰، خدا چه چیزهایی را در اختیار ما گذاشته است؟", options: ["مواد و موجودات آسمان‌ها و زمین و نعمت‌های ظاهری و باطنی", "فقط طلا و نقره", "فقط غذا", "هیچ‌چیز"] },
+    { part: 2, verse: 21, text: "وقتی به آنان گفته می‌شود از آنچه خدا فرستاده پیروی کنید، چه پاسخی می‌دهند؟", options: ["از چیزهایی که پدرانمان دنبال آن بودند تقلید می‌کنیم", "همین حالا می‌پذیریم", "نمی‌دانیم", "از دانشمندان می‌پرسیم"] },
+    { part: 2, verse: 22, text: "کسی که خود را تسلیم خدا کند و درستکار باشد، به چه چیزی پناه برده است؟", options: ["تکیه‌گاهی مطمئن", "قصری بلند", "غاری تاریک", "کوهی دور"] },
+    { part: 2, verse: 25, text: "اگر از آنان بپرسی چه کسی آسمان‌ها و زمین را آفریده، چه می‌گویند؟", options: ["خدا", "بت‌ها", "خورشید", "نمی‌دانیم"] },
+    { part: 2, verse: 26, text: "طبق آیه ۲۶، آنچه در آسمان‌ها و زمین است مال چه کسی است؟", options: ["فقط خدا", "فرشتگان", "پادشاهان", "همه‌ی مردم"] },
+    { part: 3, verse: 27, text: "اگر همه‌ی درخت‌های زمین قلم و دریاها مرکب شوند، طبق آیه ۲۷ چه می‌شود؟", options: ["ثبت حقایق عالم تمام نمی‌شود", "همه‌ی سخن‌ها نوشته می‌شود", "دریاها خشک می‌شوند", "قلم‌ها می‌شکنند"] },
+    { part: 3, verse: 28, text: "طبق آیه ۲۸، آفرینش و دوباره زنده کردن همه‌ی مردم برای خدا چگونه است؟", options: ["مثل آفرینش و زنده کردن یک نفر آسان است", "بسیار سخت است", "فقط در یک روز ممکن است", "به کمک نیاز دارد"] },
+    { part: 3, verse: 29, text: "خورشید و ماه در آیه ۲۹ چگونه توصیف شده‌اند؟", options: ["هر کدام برای مدتی معین در مدار خود در گردش‌اند", "ثابت و بی‌حرکت‌اند", "فقط در شب می‌تابند", "در حال نابودی‌اند"] },
+    { part: 3, verse: 30, text: "طبق آیه ۳۰، چیزهایی که بت‌پرستان به‌جای خدا صدا می‌زنند چگونه‌اند؟", options: ["نابودشدنی", "ماندنی", "بلندمرتبه", "بزرگ"] },
+    { part: 3, verse: 31, text: "آیه‌ای که از کشتی‌هایی سخن می‌گوید که در دریا رفت‌وآمد می‌کنند، کدام شماره است؟", options: ["۳۱", "۲۸", "۲۷", "۳۴"] },
+    { part: 3, verse: 32, text: "وقتی امواج دریا مانند ابرهای تیره آنان را محاصره می‌کند، چه می‌کنند؟", options: ["خدا را از ته دل صدا می‌زنند", "بت‌ها را صدا می‌زنند", "ساکت می‌مانند", "فرار می‌کنند"] },
+    { part: 3, verse: 33, text: "در آیه ۳۳ از چه روزی می‌ترسانند؟", options: ["روزی که پدر و فرزند نمی‌توانند کاری برای هم بکنند", "روزی که همه جشن می‌گیرند", "روز آغاز سال", "روز بارش باران"] },
+    { part: 3, verse: 34, text: "طبق آیه ۳۴، کدام را فقط خدا می‌داند؟", options: ["زمان قیامت", "حال و هوای بازار", "تعداد درخت‌های شهر", "قیمت کالاها"] },
+  ];
+
+  /* امتحان‌ها: سه امتحان بخش + یک امتحان کل سوره (perPart سؤال تصادفی از هر بخش) */
+  const EXAMS = [
+    { id: "p1", part: 1, title: "امتحان بخش اول", sub: "آغاز حکمت • آیات ۱ تا ۱۴" },
+    { id: "p2", part: 2, title: "امتحان بخش دوم", sub: "راه زندگی • آیات ۱۵ تا ۲۶" },
+    { id: "p3", part: 3, title: "امتحان بخش سوم", sub: "نشانه‌های خداوند • آیات ۲۷ تا ۳۴" },
+    { id: "all", part: 0, perPart: 5, title: "امتحان کل سوره", sub: "۱۵ سؤال تصادفی از هر سه بخش" },
   ];
 
   /*
    * محتوای منتشرشده: خروجی «پنل مدیریت ← خروجی و انتشار» را
    * جایگزین خط زیر کنید تا تغییرات برای همه دیده شود.
    */
-   const PUBLISHED_CONTENT = {"verses":{},"questions":null,"activeMonth":1,"timings":{"recitation":{"1":[6.34,14.9],"2":[14.9,20.36],"3":[20.36,25.29],"4":[25.29,35.39],"5":[35.39,46.15],"6":[46.15,64],"7":[64,84.4],"8":[84.4,93.39],"9":[93.39,101.34],"10":[101.34,137.33],"11":[137.33,153.38],"12":[153.38,171.05],"13":[171.05,185.39],"14":[185.39,0],"15":[0,27.96],"16":[27.96,55.85],"17":[55.85,76.26],"18":[76.26,90.09],"19":[90.09,103.84],"20":[103.84,133.9],"21":[133.9,156.09],"22":[156.09,189.07],"23":[189.07,206.99],"24":[206.99,217.9],"25":[217.9,230.8],"26":[230.8,0],"27":[7.5,30.8],"28":[30.8,43],"29":[43,72],"30":[72,89.3],"31":[89.3,109.7],"32":[109.7,137.1],"33":[137.1,173.6],"34":[173.6,0]},"translation":{"1":[7,9.98],"2":[10,14.07],"3":[14.07,18.26],"4":[18.26,26],"5":[27,33.32],"6":[34,50.78],"7":[51,66.58],"8":[67.9,76.11],"9":[76.11,84.57],"10":[85,110.63],"11":[110.8,126.95],"12":[127,144.5],"13":[144.7,154.53],"14":[154.8,0],"15":[1,25.5],"16":[25.79,42.31],"17":[42.8,57.06],"18":[57.8,69.27],"19":[70,78.75],"20":[78.8,103.43],"21":[104,126.51],"22":[127,140.05],"23":[141,154.92],"24":[155.5,163.75],"25":[164,179.33],"26":[179.6,0],"27":[0,16.7],"28":[16.7,28.8],"29":[28.8,53.7],"30":[53.7,70.9],"31":[70.9,95.3],"32":[95.3,121.8],"33":[121.8,148.4],"34":[148.4,0]}}};
+  const PUBLISHED_CONTENT = { verses: {}, questions: null, activeMonth: 1, timings: {} };
 
   /* ================= 3. ابزارها ================= */
   const $ = (selector, root = document) => root.querySelector(selector);
@@ -356,12 +376,7 @@
     },
   };
 
-  /* پیام نمونه برای نمایش ظاهر دیوار؛ با برچسب «نمونه» */
-  const SAMPLE_MESSAGES = [{
-    id: "sample-1", nickname: "کاربر نمونه", verse: 14, status: "approved", isTest: true, isSample: true,
-    message: "این یک پیام نمونه است: از امروز بیشتر از زحمت‌های خانواده‌ام تشکر می‌کنم.",
-    change: "کمک روزانه در کارهای خانه", createdAt: "2026-01-01T00:00:00Z",
-  }];
+  const SAMPLE_MESSAGES = [];
 
   const LocalAdapter = {
     _messages() { return Store.get("messages", SAMPLE_MESSAGES); },
@@ -459,7 +474,7 @@
     },
     verses() { return Array.from({ length: TOTAL_VERSES }, (_, i) => this.verse(i + 1)); },
     questions() {
-      return this.draft().questions || PUBLISHED_CONTENT.questions || SAMPLE_QUESTIONS.map((q) => ({ ...q, sample: true }));
+      return this.draft().questions || PUBLISHED_CONTENT.questions || QUESTIONS;
     },
     /** زمان آیه‌ها در فایل ماه: پیش‌فرض + منتشرشده + پیش‌نویس همین مرورگر */
     times(kind) {
@@ -478,9 +493,32 @@
     },
   };
 
+  /* خلاصه پیام‌های تفسیر نور به قلم خودمان؛ هر آیه که نوشته شد این‌جا اضافه می‌شود: {1: "..."} */
+  const TAFSIR_NOOR = {};
+
+  const Progress = {
+    read() { return new Set(Store.get("read", [])); },
+    has(n) { return this.read().has(n); },
+    toggle(n) { const r = this.read(); if (r.has(n)) r.delete(n); else r.add(n); Store.set("read", [...r]); document.dispatchEvent(new Event("luqman-progress")); return r.has(n); },
+    markUpTo(n) { const r = this.read(); for (let i = 1; i <= n; i++) r.add(i); Store.set("read", [...r]); document.dispatchEvent(new Event("luqman-progress")); },
+    clear() { Store.set("read", []); document.dispatchEvent(new Event("luqman-progress")); },
+    prefix() { const r = this.read(); let n = 0; while (r.has(n + 1)) n++; return n; },
+    count(month) { const r = this.read(); let c = 0; for (let n = month.from; n <= month.to; n++) if (r.has(n)) c++; return c; },
+  };
+
   const monthOf = (n) => MONTHS.find((m) => n >= m.from && n <= m.to);
 
   /* ================= 5. اجزای مشترک ================= */
+  /* ترجیحات خواننده: سرعت پخش و اندازه خط (فقط در همین مرورگر) */
+  const Prefs = {
+    speed: Number(Store.get("speed", 1)) || 1,
+    fs: Number(Store.get("fs", 1)) || 1,
+    apply() {
+      document.documentElement.style.setProperty("--fs", String(this.fs));
+      if (Player.audio) Player.audio.playbackRate = this.speed;
+    },
+  };
+
   const Player = {
     audio: null, button: null,
     reset(button) {
@@ -499,6 +537,7 @@
       this.stop();
       if (!src) { toast("فایل صوتی هنوز اضافه نشده است."); return; }
       const audio = new Audio(src);
+      audio.playbackRate = Prefs.speed;
       this.audio = audio;
       this.button = button;
       button.textContent = "⏸ توقف";
@@ -539,10 +578,11 @@
     ];
   }
 
-  const playButton = (verse, kind = "recitation") => {
+  const playButton = (verse, kind = "recitation", toEnd = false) => {
     const info = audioFor(verse, kind);
+    if (toEnd && info.range) info.range = [info.range[0], 0];
     const base = kind === "recitation" ? "تلاوت" : "ترجمه صوتی";
-    const label = `▶ پخش ${base}${info.exact ? (info.range && !CONFIRMED_TIMES[kind].includes(verse.n) ? " (زمان‌بندی آزمایشی)" : "") : " بخش"}`;
+    const label = toEnd ? "▶ تلاوت از این آیه تا پایان بخش" : `▶ پخش ${base}${info.exact ? "" : " بخش"}`;
     return h("button", {
       type: "button", class: "btn btn-small " + (kind === "recitation" ? "btn-green" : "btn-outline"),
       "aria-pressed": "false", "data-label": label,
@@ -568,6 +608,7 @@
   function verseCard(verse, { single = false } = {}) {
     const month = monthOf(verse.n);
     const go = (n) => { location.hash = `#/verses/${n}`; };
+    const tafBox = tafsirBox(verse);
     return h("article", { class: "card verse-card" + (single ? " verse-detail" : ""), id: `verse-${verse.n}` },
       h("div", { class: "verse-head" },
         h("span", { class: "verse-number", "aria-hidden": "true" }, faNum(verse.n)),
@@ -576,14 +617,76 @@
       verseText(verse),
       h("div", { class: "message-box" },
         h("strong", {}, "پیام و مفهوم آیه "),
-        verse.msgIsDraft && h("span", { class: "badge badge-sample" }, "پیش‌نویس؛ نیازمند تأیید معلم"),
         h("p", {}, verse.msg)),
+      tafBox,
       h("div", { class: "btn-row verse-actions" },
         h("button", { type: "button", class: "btn btn-outline btn-small", disabled: verse.n === 1, onclick: () => go(verse.n - 1) }, "→ آیه قبلی"),
         playButton(verse),
         playButton(verse, "translation"),
         !single && h("a", { class: "btn btn-outline btn-small", href: `#/verses/${verse.n}` }, "مطالعه تکی"),
-        h("button", { type: "button", class: "btn btn-outline btn-small", disabled: verse.n === TOTAL_VERSES, onclick: () => go(verse.n + 1) }, "آیه بعدی ←")));
+        h("button", { type: "button", class: "btn btn-outline btn-small", disabled: verse.n === TOTAL_VERSES, onclick: () => go(verse.n + 1) }, "آیه بعدی ←")),
+      h("div", { class: "btn-row verse-actions" },
+        playButton(verse, "recitation", true),
+        h("button", { type: "button", class: "btn btn-outline btn-small", "aria-expanded": "false", onclick: (e) => { tafBox.hidden = !tafBox.hidden; e.currentTarget.setAttribute("aria-expanded", String(!tafBox.hidden)); } }, "تفسیر"),
+        (() => {
+          const btn = h("button", { type: "button", class: "btn btn-outline btn-small", "aria-pressed": String(Progress.has(verse.n)) });
+          const paint = () => { btn.textContent = Progress.has(verse.n) ? "☑ خوانده شد" : "☐ علامت‌گذاری به‌عنوان خوانده‌شده"; btn.setAttribute("aria-pressed", String(Progress.has(verse.n))); };
+          btn.addEventListener("click", () => { Progress.toggle(verse.n); paint(); });
+          paint();
+          return btn;
+        })()));
+  }
+
+  /* ختم لقمان: شمار آیه‌های علامت‌خورده + نمودار دایره‌ای کوچک */
+  function donut(done, total) {
+    const NS = "http://www.w3.org/2000/svg", C = 2 * Math.PI * 40;
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 100 100"); svg.setAttribute("class", "donut"); svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", `${faNum(done)} آیه از ${faNum(total)} آیه خوانده شده`);
+    const mk = (cls, extra) => { const c = document.createElementNS(NS, "circle"); c.setAttribute("cx", "50"); c.setAttribute("cy", "50"); c.setAttribute("r", "40"); c.setAttribute("class", cls); Object.entries(extra || {}).forEach(([k, v]) => c.setAttribute(k, v)); return c; };
+    svg.append(mk("donut-bg"), mk("donut-fg", { "stroke-dasharray": `${(done / total) * C} ${C}`, transform: "rotate(-90 50 50)" }));
+    const t = document.createElementNS(NS, "text"); t.setAttribute("x", "50"); t.setAttribute("y", "56"); t.setAttribute("text-anchor", "middle"); t.setAttribute("class", "donut-text");
+    t.textContent = faNum(Math.round((done / total) * 100)) + "٪"; svg.append(t);
+    return svg;
+  }
+
+  function khatmCard() {
+    const box = h("div", { class: "card khatm" });
+    const paint = () => {
+      const done = Progress.read().size, pre = Progress.prefix();
+      const input = h("input", { type: "text", inputmode: "numeric", class: "khatm-input", "aria-label": "شماره آیه", placeholder: "شماره آیه", maxlength: "2" });
+      const apply = () => {
+        const n = Number(String(input.value).replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)));
+        if (!Number.isInteger(n) || n < 1 || n > TOTAL_VERSES) { toast(`عددی بین ۱ تا ${faNum(TOTAL_VERSES)} وارد کنید.`); return; }
+        Progress.markUpTo(n); toast(`آیه ۱ تا ${faNum(n)} علامت خوانده‌شده خورد.`);
+      };
+      input.addEventListener("keydown", (e) => { if (e.key === "Enter") apply(); });
+      box.replaceChildren(
+        h("div", { class: "khatm-chart" }, donut(done, TOTAL_VERSES)),
+        h("div", { class: "khatm-body" },
+          h("h3", {}, "ختم سوره لقمان"),
+          h("p", { class: "khatm-count" }, `آیه ${faNum(done)} از ${faNum(TOTAL_VERSES)}`),
+          h("p", { class: "hint" }, done === TOTAL_VERSES ? "ختم سوره لقمان کامل شد. 🎉" : pre ? `پیوسته تا آیه ${faNum(pre)} خوانده‌اید.` : "هنوز آیه‌ای علامت نخورده است."),
+          h("div", { class: "btn-row khatm-form" }, input,
+            h("button", { type: "button", class: "btn btn-small", onclick: apply }, "علامت تا این آیه"),
+            h("button", { type: "button", class: "btn btn-outline btn-small", disabled: !done, onclick: () => { if (confirm("همه علامت‌های خوانده‌شده پاک شود؟")) Progress.clear(); } }, "پاک کردن"))));
+    };
+    box._paint = paint; paint();
+    return box;
+  }
+  function mountKhatm() {
+    ["#khatmHome", "#khatmPath"].forEach((sel) => { const el = $(sel); if (el) el.replaceChildren(khatmCard()); });
+  }
+
+  /* تفسیر: خلاصه پیام‌های تفسیر نور (محسن قرائتی) هر آیه — فقط وقتی متن وارد شده باشد نمایش داده می‌شود */
+  const NOOR_URL = "https://quran.anhar.ir/tafsir-14032.htm";
+  function tafsirBox(verse) {
+    const box = h("div", { class: "tafsir-box", hidden: true });
+    const t = TAFSIR_NOOR[verse.n];
+    box.append(h("strong", {}, `آیه ${faNum(verse.n)} (تفسیر ${verse.n === 1 ? "الم " : ""}طبق تفسیر نور قرائتی)`),
+      t ? h("p", {}, t) : h("p", { class: "hint" }, "خلاصه پیام‌های تفسیر نور برای این آیه هنوز در سایت وارد نشده است. متن کامل را در منبع زیر ببینید."),
+      h("a", { class: "text-link", href: NOOR_URL, target: "_blank", rel: "noopener noreferrer" }, "مشاهده تفسیر نور در منبع ←"));
+    return box;
   }
 
   function monthCard(month) {
@@ -593,12 +696,15 @@
       h("span", { class: "badge" + (active ? " badge-gold" : "") }, active ? `${month.ordinal} • ماه فعال` : month.ordinal),
       h("h3", {}, month.title),
       h("p", {}, `آیات ${faNum(month.from)} تا ${faNum(month.to)}`),
+      h("p", { class: "hint" }, `خوانده‌شده: ${faNum(Progress.count(month))} از ${faNum(month.to - month.from + 1)} آیه`),
+      h("div", { class: "progress", "aria-hidden": "true" }, h("i", { style: `width:${(Progress.count(month) / (month.to - month.from + 1)) * 100}%` })),
       h("span", { class: "text-link" }, "باز کردن آرشیو ←"));
   }
 
   /* ================= 6. صفحه‌ها ================= */
   function renderHome() {
     $("#homeMonths").replaceChildren(...MONTHS.map(monthCard));
+    mountKhatm();
     // آیه روز بر اساس تاریخ محلی؛ هر روز یک آیه به ترتیب
     const now = new Date();
     const day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
@@ -607,12 +713,12 @@
       h("span", { class: "badge badge-gold" }, `سوره لقمان، آیه ${faNum(verse.n)}`),
       verseText(verse),
       h("p", {}, h("strong", {}, "پیام آیه: "), verse.msg),
-      verse.msgIsDraft && h("p", {}, h("span", { class: "badge badge-sample" }, "پیش‌نویس؛ نیازمند تأیید معلم")),
       h("div", { class: "btn-row" }, playButton(verse), playButton(verse, "translation"),
         h("a", { class: "btn btn-outline btn-small", href: `#/verses/${verse.n}` }, "مشاهده آیه"))));
   }
 
   function renderPath() {
+    mountKhatm();
     $("#journey").replaceChildren(...MONTHS.map((m) => h("li", {}, monthCard(m))));
   }
 
@@ -677,7 +783,6 @@
     const detail = h("article", { class: "card topic-detail" },
       h("h2", {}, selected.title),
       h("p", {}, selected.text),
-      h("p", {}, h("span", { class: "badge badge-sample" }, "توضیح پیشنهادی؛ نیازمند تأیید معلم")),
       h("h3", {}, "آیات مرتبط"),
       h("div", { class: "related" }, selected.verses.map((n) => {
         const v = Content.verse(n);
@@ -708,53 +813,89 @@
   }
 
   /* ================= 7. مسابقه ================= */
-  const Quiz = {
-    state: null, timer: null, nextTimer: null,
+  const shuffle = (arr) => {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  };
 
-    stop() { clearInterval(this.timer); clearTimeout(this.nextTimer); this.timer = this.nextTimer = null; this.state = null; },
+  /** سؤال را برای نمایش آماده می‌کند: گزینه‌ها تصادفی می‌شوند و answer به‌روز می‌شود */
+  function prepareQuestion(q) {
+    const correct = typeof q.answer === "number" ? q.answer : 0;
+    const order = shuffle(q.options.map((_, i) => i));
+    return { ...q, options: order.map((i) => q.options[i]), answer: order.indexOf(correct) };
+  }
+
+  /** فهرست سؤال‌های یک امتحان */
+  function buildExam(exam) {
+    const all = Content.questions();
+    const byVerse = (a, b) => (a.verse || 99) - (b.verse || 99);
+    if (exam.part) return all.filter((q) => q.part === exam.part).sort(byVerse).map(prepareQuestion);
+    return shuffle(MONTHS.flatMap((m) => shuffle(all.filter((q) => q.part === m.id)).slice(0, exam.perPart))).map(prepareQuestion);
+  }
+
+  const examSize = (exam) => (exam.part
+    ? Content.questions().filter((q) => q.part === exam.part).length
+    : MONTHS.reduce((sum, m) => sum + Math.min(exam.perPart, Content.questions().filter((q) => q.part === m.id).length), 0));
+
+  function printCertificate(r) {
+    $("#certificate").replaceChildren(h("div", { class: "cert-frame" },
+      h("p", { class: "cert-top" }, "جشنواره قرآنی «سفر با سوره لقمان»"),
+      h("h2", {}, "گواهی شرکت در مسابقه"),
+      h("p", {}, "این گواهی به"),
+      h("p", { class: "cert-name" }, r.nickname),
+      h("p", {}, `برای شرکت در «${r.examTitle}» و کسب ${faNum(r.score)} امتیاز از ${faNum(r.total * CONFIG.pointsPerQuestion)} تقدیم می‌شود.`),
+      h("p", { class: "cert-date" }, formatDate(r.createdAt))));
+    document.body.classList.add("printing-cert");
+    const done = () => { document.body.classList.remove("printing-cert"); window.removeEventListener("afterprint", done); };
+    window.addEventListener("afterprint", done);
+    window.print();
+  }
+
+  const Quiz = {
+    state: null, timer: null,
+
+    stop() { clearInterval(this.timer); this.timer = null; this.state = null; },
+
+    async bestScores() {
+      let scores = [];
+      try { scores = await DB.listScores(); } catch (e) { /* بدون امتیاز ادامه می‌دهیم */ }
+      return scores;
+    },
 
     async renderStart() {
       this.stop();
-      const root = $("#quizRoot");
-      const questions = Content.questions();
+      const scores = await this.bestScores();
       const input = h("input", { type: "text", maxlength: "20", autocomplete: "off", value: Store.get("nickname", "") });
       const error = h("p", { class: "form-error", role: "alert" });
-      const form = h("form", {
-        class: "card", novalidate: true,
-        onsubmit: (e) => {
-          e.preventDefault();
-          const name = clean(input.value);
-          const problem = validateNickname(name);
-          if (problem) { error.textContent = problem; input.focus(); return; }
-          Store.set("nickname", name);
-          this.start(name, questions);
-        },
-      },
-        h("h2", {}, "آماده‌ای؟"),
-        questions.some((q) => q.sample) && h("p", {}, h("span", { class: "badge badge-sample" }, "سؤال‌های نمونه")),
-        h("p", {}, `${faNum(questions.length)} سؤال چهارگزینه‌ای به ترتیب نمایش داده می‌شود. برای هر سؤال ${faNum(CONFIG.secondsPerQuestion)} ثانیه فرصت داری و هر پاسخ درست ${faNum(CONFIG.pointsPerQuestion)} امتیاز دارد.`),
-        h("label", { class: "field" }, h("span", {}, "نام مستعار"), input),
-        error,
-        h("button", { type: "submit", class: "btn btn-green btn-block", disabled: !questions.length }, "شروع مسابقه"),
-        !questions.length && h("p", { class: "hint" }, "هنوز سؤالی ثبت نشده است."));
-      root.replaceChildren(form, await this.scoreTable());
+      const begin = (exam) => {
+        const name = clean(input.value);
+        const problem = validateNickname(name);
+        if (problem) { error.textContent = problem; input.focus(); return; }
+        Store.set("nickname", name);
+        const questions = buildExam(exam);
+        if (!questions.length) { error.textContent = "برای این امتحان هنوز سؤالی ثبت نشده است."; return; }
+        this.start(name, exam, questions);
+      };
+      const cards = EXAMS.map((exam) => {
+        const mine = scores.filter((x) => x.examId === exam.id);
+        const best = mine.length ? mine.reduce((a, b) => (b.score > a.score || (b.score === a.score && b.seconds < a.seconds) ? b : a)) : null;
+        return h("button", { type: "button", class: "card exam-card" + (exam.part ? "" : " exam-all"), onclick: () => begin(exam) },
+          h("strong", {}, exam.title), h("span", {}, exam.sub),
+          h("span", {}, `${faNum(examSize(exam))} سؤال`),
+          h("span", { class: "badge" + (best ? " badge-gold" : "") }, best ? `بهترین امتیاز شما: ${faNum(best.score)} از ${faNum(best.total * CONFIG.pointsPerQuestion)}` : "هنوز شرکت نکرده‌اید"));
+      });
+      $("#quizRoot").replaceChildren(
+        h("div", { class: "card" },
+          h("h2", {}, "آماده‌ای؟"),
+          h("p", {}, `هر امتحان چهارگزینه‌ای است. برای هر سؤال ${faNum(CONFIG.secondsPerQuestion)} ثانیه فرصت داری و هر پاسخ درست ${faNum(CONFIG.pointsPerQuestion)} امتیاز دارد. نام مستعار را بنویس و یکی از امتحان‌ها را انتخاب کن.`),
+          h("label", { class: "field" }, h("span", {}, "نام مستعار"), input),
+          error),
+        h("div", { class: "exam-grid" }, cards));
     },
 
-    async scoreTable() {
-      let scores = [];
-      try { scores = await DB.listScores(); } catch (e) { /* جدول خالی می‌ماند */ }
-      if (!scores.length) return h("span");
-      const top = [...scores].sort((a, b) => b.score - a.score || a.seconds - b.seconds).slice(0, 5);
-      return h("div", { class: "card", style: "margin-top:1.2rem" },
-        h("h3", {}, "بهترین امتیازها در این دستگاه"),
-        h("div", { class: "table-wrap" }, h("table", {},
-          h("thead", {}, h("tr", {}, ["رتبه", "نام مستعار", "امتیاز", "زمان"].map((t) => h("th", {}, t)))),
-          h("tbody", {}, top.map((s, i) => h("tr", {},
-            h("td", {}, faNum(i + 1)), h("td", {}, s.nickname), h("td", {}, faNum(s.score)), h("td", {}, formatTime(s.seconds))))))));
-    },
-
-    start(nickname, questions) {
-      this.state = { nickname, questions, index: 0, correct: 0, startedAt: Date.now(), deadline: 0, locked: false };
+    start(nickname, exam, questions) {
+      this.state = { nickname, exam, questions, index: 0, correct: 0, log: [], startedAt: Date.now(), deadline: 0, locked: false };
       this.renderQuestion();
     },
 
@@ -767,16 +908,16 @@
       const feedback = h("p", { class: "feedback", role: "status" });
       const options = q.options.map((text, i) => h("button", { type: "button", class: "option", onclick: () => this.answer(i) }, text));
       $("#quizRoot").replaceChildren(h("div", { class: "card" },
+        h("p", { class: "hint" }, s.exam.title),
         h("div", { class: "quiz-status" },
           h("span", {}, `سؤال ${faNum(s.index + 1)} از ${faNum(s.questions.length)}`),
           h("span", {}, `امتیاز: ${faNum(s.correct * CONFIG.pointsPerQuestion)}`),
           timeLabel),
         h("div", { class: "progress", "aria-hidden": "true" }, h("i", { style: `width:${(s.index / s.questions.length) * 100}%` })),
-        q.sample && h("span", { class: "badge badge-sample" }, "نمونه"),
         h("h2", {}, q.text),
         h("div", { class: "options" }, options),
         feedback,
-        h("button", { type: "button", class: "btn btn-outline btn-small", onclick: () => this.renderStart() }, "انصراف و شروع مجدد")));
+        h("button", { type: "button", class: "btn btn-outline btn-small", onclick: () => this.renderStart() }, "انصراف و بازگشت به فهرست امتحان‌ها")));
       s.ui = { options, feedback };
       const tick = () => {
         const left = Math.max(0, Math.ceil((s.deadline - Date.now()) / 1000));
@@ -797,6 +938,7 @@
       const q = s.questions[s.index];
       const right = choice === q.answer;
       if (right) s.correct += 1;
+      s.log.push({ q, choice, right });
       s.ui.options.forEach((btn, i) => {
         btn.disabled = true;
         if (i === q.answer) { btn.classList.add("is-correct"); btn.append(" ✓"); }
@@ -815,20 +957,38 @@
     async finish() {
       const s = this.state;
       const result = {
-        id: newId(), nickname: s.nickname, correct: s.correct, total: s.questions.length,
-        score: s.correct * CONFIG.pointsPerQuestion,
+        id: newId(), nickname: s.nickname, examId: s.exam.id, examTitle: s.exam.title,
+        correct: s.correct, total: s.questions.length, score: s.correct * CONFIG.pointsPerQuestion,
         seconds: Math.round((Date.now() - s.startedAt) / 1000), createdAt: new Date().toISOString(),
       };
+      const wrong = s.log.filter((x) => !x.right);
       this.stop();
       try { await DB.addScore(result); } catch (e) { toast("ذخیره امتیاز انجام نشد."); }
-      $("#quizRoot").replaceChildren(h("div", { class: "card center" },
-        h("h2", {}, `خسته نباشی، ${result.nickname}!`),
-        h("div", { class: "score-big" }, `${faNum(result.score)} از ${faNum(result.total * CONFIG.pointsPerQuestion)}`),
-        h("p", {}, `${faNum(result.correct)} پاسخ درست از ${faNum(result.total)} سؤال • زمان: ${formatTime(result.seconds)}`),
-        h("div", { class: "btn-row" },
-          h("button", { type: "button", class: "btn btn-green", onclick: () => this.renderStart() }, "شروع مجدد مسابقه"),
-          h("a", { class: "btn btn-outline", href: "#/verses" }, "مرور آیات"))),
-        await this.scoreTable());
+      const review = wrong.length
+        ? h("div", { class: "card", style: "margin-top:1.2rem" }, h("h3", {}, "مرور پاسخ‌های نادرست"),
+            h("div", { class: "related" }, wrong.map((x) => h("div", { class: "related-item" },
+              h("strong", {}, x.q.text),
+              h("p", {}, `پاسخ درست: ${x.q.options[x.q.answer]}`),
+              x.q.verse ? h("a", { class: "btn btn-outline btn-small", href: `#/verses/${x.q.verse}` }, `مطالعه آیه ${faNum(x.q.verse)}`) : null))))
+        : h("p", { class: "center" }, "همه‌ی پاسخ‌ها درست بود. آفرین!");
+      const all = (await this.bestScores()).filter((x) => x.examId === result.examId);
+      const top = [...all].sort((a, b) => b.score - a.score || a.seconds - b.seconds).slice(0, 5);
+      $("#quizRoot").replaceChildren(
+        h("div", { class: "card center" },
+          h("h2", {}, `خسته نباشی، ${result.nickname}!`),
+          h("p", { class: "hint" }, result.examTitle),
+          h("div", { class: "score-big" }, `${faNum(result.score)} از ${faNum(result.total * CONFIG.pointsPerQuestion)}`),
+          h("p", {}, `${faNum(result.correct)} پاسخ درست از ${faNum(result.total)} سؤال • زمان: ${formatTime(result.seconds)}`),
+          h("div", { class: "btn-row" },
+            h("button", { type: "button", class: "btn btn-green", onclick: () => this.renderStart() }, "امتحان دیگر"),
+            h("button", { type: "button", class: "btn btn-outline", onclick: () => printCertificate(result) }, "🎓 گواهی شرکت (چاپ)"),
+            h("a", { class: "btn btn-outline", href: "#/verses" }, "مرور آیات"))),
+        review,
+        top.length ? h("div", { class: "card", style: "margin-top:1.2rem" },
+          h("h3", {}, "بهترین امتیازها در این دستگاه"),
+          h("div", { class: "table-wrap" }, h("table", {},
+            h("thead", {}, h("tr", {}, ["رتبه", "نام مستعار", "امتیاز", "زمان"].map((t) => h("th", {}, t)))),
+            h("tbody", {}, top.map((x, i) => h("tr", {}, h("td", {}, faNum(i + 1)), h("td", {}, x.nickname), h("td", {}, faNum(x.score)), h("td", {}, formatTime(x.seconds)))))))) : null);
     },
   };
 
@@ -842,17 +1002,16 @@
     const visible = messages.filter((m) => m.status === "approved" || (!CONFIG.requireApproval && m.status !== "rejected"));
     $("#clearTest").hidden = useSupabase || !messages.some((m) => m.isTest);
     box.replaceChildren(...(visible.length ? visible.map((m) => h("article", { class: "card wall-item" },
-      h("div", { class: "wall-meta" }, h("strong", {}, m.nickname), h("span", {}, m.isSample ? "" : formatDate(m.createdAt))),
+      h("div", { class: "wall-meta" }, h("strong", {}, m.nickname), h("span", {}, formatDate(m.createdAt))),
       h("div", { class: "btn-row" },
         h("a", { class: "badge", href: `#/verses/${Number(m.verse)}` }, `آیه ${faNum(m.verse)}`),
-        m.isSample && h("span", { class: "badge badge-sample" }, "نمونه"),
-        m.isTest && !m.isSample && h("span", { class: "badge badge-sample" }, "آزمایشی")),
+        ),
       h("p", {}, m.message),
       m.change && h("p", {}, h("strong", {}, "تغییر من: "), m.change),
       m.isTest && !useSupabase && h("button", {
         type: "button", class: "btn btn-danger btn-small",
         onclick: async () => {
-          if (!confirm("این پیام آزمایشی حذف شود؟")) return;
+          if (!confirm("این پیام حذف شود؟")) return;
           await DB.deleteMessage(m.id); toast("پیام حذف شد."); renderWallList();
         },
       }, "حذف پیام")))
@@ -905,9 +1064,9 @@
     });
 
     $("#clearTest").addEventListener("click", async () => {
-      if (!confirm("همه پیام‌های آزمایشی و نمونه حذف شوند؟")) return;
+      if (!confirm("همه پیام‌های ذخیره‌شده در این مرورگر پاک شوند؟")) return;
       await DB.deleteTestMessages();
-      toast("پیام‌های آزمایشی حذف شدند.");
+      toast("پیام‌ها پاک شدند.");
       renderWallList();
     });
   }
@@ -1051,10 +1210,13 @@
     const text = h("textarea", { rows: "2" });
     const options = [0, 1, 2, 3].map(() => h("input", { type: "text" }));
     const answer = h("select", {}, [0, 1, 2, 3].map((i) => h("option", { value: String(i) }, `گزینه ${faNum(i + 1)}`)));
+    const ans = (q) => (typeof q.answer === "number" ? q.answer : 0);
+    const partSel = h("select", {}, MONTHS.map((m) => h("option", { value: String(m.id) }, `${m.ordinal}: ${m.title}`)));
+    const verseIn = h("input", { type: "number", min: "1", max: String(TOTAL_VERSES) });
     const persist = (list) => { const d = Content.draft(); d.questions = list; saved(Content.saveDraft(d)); refresh(); };
     const form = h("form", { class: "card", novalidate: true, onsubmit: (e) => {
       e.preventDefault();
-      const q = { text: text.value.trim(), options: options.map((o) => o.value.trim()), answer: Number(answer.value) };
+      const q = { part: Number(partSel.value), verse: Number(verseIn.value) || 0, text: text.value.trim(), options: options.map((o) => o.value.trim()), answer: Number(answer.value) };
       if (!q.text || q.options.some((o) => !o)) { toast("متن سؤال و هر چهار گزینه را کامل کنید."); return; }
       if (new Set(q.options).size < 4) { toast("گزینه‌ها نباید تکراری باشند."); return; }
       const list = [...questions];
@@ -1062,17 +1224,17 @@
       persist(list);
     } }, title, field("متن سؤال", text),
       h("div", { class: "form-grid" }, options.map((o, i) => field(`گزینه ${faNum(i + 1)}`, o))),
-      field("پاسخ درست", answer),
+      field("پاسخ درست", answer), field("بخش", partSel), field("شماره آیه مرتبط (اختیاری)", verseIn),
       h("div", { class: "btn-row" }, h("button", { type: "submit", class: "btn btn-green" }, "ذخیره سؤال"),
         h("button", { type: "button", class: "btn btn-outline", onclick: refresh }, "پاک کردن فرم")));
 
     const rows = questions.map((q, i) => h("div", { class: "admin-row card" },
-      h("strong", {}, `${faNum(i + 1)}. ${q.text} `), q.sample && h("span", { class: "badge badge-sample" }, "نمونه"),
-      h("p", {}, `پاسخ درست: ${q.options[q.answer]}`),
+      h("strong", {}, `${faNum(i + 1)}. ${q.text} `), 
+      h("p", {}, `پاسخ درست: ${q.options[ans(q)]} • بخش ${faNum(q.part || 1)}`),
       h("div", { class: "btn-row" },
         h("button", { type: "button", class: "btn btn-outline btn-small", onclick: () => {
           editing = i; title.textContent = `ویرایش سؤال ${faNum(i + 1)}`;
-          text.value = q.text; q.options.forEach((o, j) => { options[j].value = o; }); answer.value = String(q.answer);
+          text.value = q.text; q.options.forEach((o, j) => { options[j].value = o; }); answer.value = String(ans(q)); partSel.value = String(q.part || 1); verseIn.value = q.verse || "";
           form.scrollIntoView(); text.focus();
         } }, "ویرایش"),
         h("button", { type: "button", class: "btn btn-danger btn-small", onclick: () => {
@@ -1089,7 +1251,6 @@
       h("div", { class: "admin-list" }, messages.length ? messages.map((m) => h("div", { class: "admin-row" },
         h("strong", {}, `${m.nickname} — آیه ${faNum(m.verse)} `),
         h("span", { class: "badge" }, m.status === "approved" ? "تأییدشده" : m.status === "rejected" ? "ردشده" : "در انتظار"),
-        m.isSample && h("span", { class: "badge badge-sample" }, "نمونه"),
         h("p", {}, m.message), m.change && h("p", {}, `تغییر: ${m.change}`),
         h("div", { class: "btn-row" },
           h("button", { type: "button", class: "btn btn-green btn-small", disabled: m.status === "approved", onclick: () => act(() => DB.updateMessage(m.id, { status: "approved" })) }, "تأیید"),
@@ -1222,7 +1383,12 @@
       toggle.setAttribute("aria-expanded", String(open));
     });
     // کلیک روی پیوندِ صفحه فعلی رویداد hashchange ندارد؛ منو را همین‌جا ببندیم
-    $("#mainNav").addEventListener("click", (e) => { if (e.target.closest("a")) closeMenu(); });
+    $("#mainNav").addEventListener("click", (e) => {
+      const link = e.target.closest("a");
+      if (!link) return;
+      closeMenu();
+      if (link.getAttribute("href") === location.hash) route();   // کلیک روی صفحه فعلی: بازنشانی صفحه
+    });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenu(); });
     // در نمای تکی آیه: کلیک یا کلید چپ = آیه بعد، راست = آیه قبل (جهت راست‌به‌چپ)
     const stepVerse = (dir) => {
@@ -1248,9 +1414,69 @@
       if (location.hash !== "#/verses") location.hash = "#/verses"; else renderArchiveList();
       toast("همه آیات به ترتیب نمایش داده شدند.");
     });
+    // ابزار خواندن: سرعت پخش و اندازه خط
+    const tools = $("#readerTools");
+    const paintTools = () => {
+      const speeds = [0.75, 1, 1.25].map((v) => h("button", { type: "button", class: "chip", "aria-pressed": String(Prefs.speed === v),
+        onclick: () => { Prefs.speed = v; Store.set("speed", v); Prefs.apply(); paintTools(); } }, `${faNum(v)}×`));
+      const step = (delta) => { Prefs.fs = Math.min(1.6, Math.max(0.8, Math.round((Prefs.fs + delta) * 10) / 10)); Store.set("fs", Prefs.fs); Prefs.apply(); paintTools(); };
+      tools.replaceChildren(
+        h("div", { class: "chips", role: "group", "aria-label": "سرعت پخش" }, h("strong", {}, "سرعت پخش: "), ...speeds),
+        h("div", { class: "chips", role: "group", "aria-label": "اندازه خط" }, h("strong", {}, "اندازه خط: "),
+          h("button", { type: "button", class: "chip", "aria-label": "کوچک‌تر", disabled: Prefs.fs <= 0.8, onclick: () => step(-0.1) }, "A−"),
+          h("button", { type: "button", class: "chip", "aria-label": "بزرگ‌تر", disabled: Prefs.fs >= 1.6, onclick: () => step(0.1) }, "A+")));
+    };
+    paintTools();
+    Prefs.apply();
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(() => {});
     setupWall();
+    document.addEventListener("luqman-progress", () => document.querySelectorAll(".khatm").forEach((k) => k._paint && k._paint()));
+    setupOffline();
     window.addEventListener("hashchange", route);
     route();
+  }
+
+  /* دانلود صوت برای استفاده بدون اینترنت (Cache API + سرویس‌ورکر) */
+  function setupOffline() {
+    const tools = $("#readerTools");
+    if (!tools || !("caches" in window) || !("serviceWorker" in navigator)) return;
+    if (!(location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) return;
+    const AUDIO_CACHE = "luqman-audio-v1";
+    const urls = [...new Set(Object.values(MONTH_AUDIO).flatMap((m) => Object.values(m)))].map((p) => new URL(p, location.href).href);
+    const row = h("div", { class: "offline-row" });
+    tools.append(row);
+    const state = { busy: false, msg: "" };
+    async function status() {
+      const c = await caches.open(AUDIO_CACHE);
+      let n = 0; for (const u of urls) if (await c.match(u)) n++;
+      return n;
+    }
+    async function paint() {
+      const n = await status();
+      const done = n === urls.length;
+      row.replaceChildren(...[
+        h("strong", {}, "صوت بدون اینترنت: "),
+        h("span", { class: "hint", role: "status" }, state.msg || (done ? "همه فایل‌های صوتی ذخیره شده‌اند." : n ? `${faNum(n)} از ${faNum(urls.length)} فایل ذخیره شده است.` : "هنوز ذخیره نشده (حدود ۲۷ مگابایت).")),
+        !done && h("button", { type: "button", class: "chip", disabled: state.busy, onclick: download }, state.busy ? "در حال دانلود…" : "دانلود صوت‌ها"),
+        n > 0 && h("button", { type: "button", class: "chip", disabled: state.busy, onclick: async () => { await caches.delete(AUDIO_CACHE); state.msg = ""; paint(); } }, "حذف صوت‌های ذخیره‌شده")].filter(Boolean));
+    }
+    async function download() {
+      if (!navigator.serviceWorker.controller) { toast("یک بار صفحه را دوباره باز کنید تا حالت آفلاین فعال شود، سپس دانلود کنید."); return; }
+      state.busy = true; const c = await caches.open(AUDIO_CACHE);
+      try {
+        let i = 0;
+        for (const u of urls) {
+          i++; state.msg = `در حال دانلود فایل ${faNum(i)} از ${faNum(urls.length)}…`; paint();
+          if (await c.match(u)) continue;
+          const res = await fetch(u, { cache: "no-store" });
+          if (!res.ok) throw new Error("http " + res.status);
+          await c.put(u, res);
+        }
+        state.msg = ""; toast("صوت‌ها ذخیره شد؛ حالا بدون اینترنت هم پخش می‌شوند.");
+      } catch (e) { state.msg = "دانلود کامل نشد؛ اینترنت را بررسی کنید و دوباره بزنید."; }
+      state.busy = false; paint();
+    }
+    paint();
   }
 
   if (document.body.dataset.page === "admin") setupAdmin();
