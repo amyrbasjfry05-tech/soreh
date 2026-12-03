@@ -28,6 +28,7 @@
       <nav class="main-nav" id="mainNav" aria-label="منوی اصلی">
         <a href="#/home" data-route="home">خانه</a>
         <a href="#/path" data-route="path">مسیر سه‌ماهه</a>
+        <a href="#/recite" data-route="recite">تلاوت</a>
         <a href="#/tafsir" data-route="tafsir">تفسیر</a>
         <a href="#/verses" data-route="verses">آرشیو آیات</a>
         <a href="#/wisdom" data-route="wisdom">حکمت‌ها</a>
@@ -136,6 +137,19 @@
     </section>
 
     <!-- حکمت‌ها -->
+    <section class="view" data-view="recite" hidden>
+      <div class="page-head">
+        <div class="container">
+          <h1>تلاوت سوره لقمان</h1>
+          <p>فقط متن عربی با صوت. با پخش، آیه جاری رنگی می‌شود و صفحه همراهش حرکت می‌کند. روی هر آیه بزنید تا از همان‌جا پخش شود.</p>
+        </div>
+      </div>
+      <div class="container section">
+        <div class="card recite-controls" id="reciteControls"></div>
+        <div class="card recite-text" id="reciteText"></div>
+      </div>
+    </section>
+
     <section class="view" data-view="tafsir" hidden>
       <div class="page-head">
         <div class="container">
@@ -229,228 +243,5 @@
   <div id="certificate" aria-hidden="true"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="script.js"></script>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b3b30">
-  <title>تلاوت عربی سوره لقمان</title>
-  <style>
-    :root { color-scheme: light; --green: #0b3b30; --gold: #d9b86c; --cream: #f8f2e4; --ink: #1d2b27; }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--cream); color: var(--ink); font-family: "Vazirmatn", Tahoma, sans-serif; line-height: 1.8; }
-    .top { position: sticky; top: 0; z-index: 2; padding: 1rem; text-align: center; color: #fffdf8; background: var(--green); border-bottom: 3px solid var(--gold); }
-    .top h1 { margin: 0 0 .4rem; font-size: 1.5rem; }
-    .top p { margin: 0 0 .7rem; }
-    .controls { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem; }
-    button, select { font: inherit; }
-    button, select, .back { min-height: 42px; border: 1px solid var(--gold); border-radius: 999px; padding: .35rem 1rem; background: #fffdf8; color: var(--green); font-weight: 700; cursor: pointer; }
-    .top button { background: var(--gold); }
-    .back { display: inline-flex; align-items: center; margin-top: .6rem; color: var(--green); text-decoration: none; }
-    main { width: min(900px, calc(100% - 2rem)); margin: 1.3rem auto; }
-    #status { min-height: 1.8rem; text-align: center; color: #5a6b65; }
-    #verses { display: grid; gap: .8rem; }
-    .ayah { display: flex; align-items: flex-start; gap: .8rem; width: 100%; padding: 1.2rem; border: 1px solid rgba(201,162,85,.35); border-radius: 18px; background: #fffdf8; box-shadow: 0 6px 20px rgba(7,42,34,.06); text-align: right; transition: background .2s, border-color .2s, transform .2s; scroll-margin-top: 170px; }
-    .ayah:hover { border-color: var(--gold); }
-    .ayah.is-current { background: #f3e5b9; border: 2px solid #b78a2c; box-shadow: 0 8px 26px rgba(122,90,24,.2); transform: scale(1.01); }
-    .num { flex: 0 0 2.3rem; display: grid; place-items: center; height: 2.3rem; border-radius: 50%; background: var(--green); color: var(--gold); font-size: .9rem; }
-    .text { flex: 1; font-family: "Amiri Quran", "Traditional Arabic", serif; font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 2.1; color: #072a22; text-align: justify; }
-    .empty { text-align: center; padding: 2rem; }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
-  </style>
-</head>
-<body>
-  <header class="top">
-    <h1>متن عربی سوره لقمان</h1>
-    <p>با پخش تلاوت، آیهٔ در حال خواندن خودکار رنگی و به آن اسکرول می‌شود.</p>
-    <div class="controls">
-      <button id="play" type="button">▶ شروع تلاوت از آیه ۱</button>
-      <button id="pause" type="button" disabled>⏸ مکث</button>
-      <button id="stop" type="button" disabled>■ توقف</button>
-      <label>سرعت <select id="speed" aria-label="سرعت تلاوت"><option value="0.75">۰٫۷۵×</option><option value="1" selected>۱×</option><option value="1.25">۱٫۲۵×</option></select></label>
-    </div>
-    <a class="back" href="./">بازگشت به سایت</a>
-  </header>
-  <main>
-    <p id="status" role="status" aria-live="polite">در حال آماده‌سازی آیات…</p>
-    <div id="verses" aria-label="آیات عربی سوره لقمان"></div>
-  </main>
-  <script>
-    (() => {
-      "use strict";
-      const TOTAL = 34;
-      const tracks = [
-        { src: "audio/rec1.mp3", from: 1, to: 14, starts: [6.34,14.9,20.36,25.29,35.39,46.15,64,84.4,93.39,101.34,137.33,153.38,171.05,185.39] },
-        { src: "audio/rec2.mp3", from: 15, to: 26, starts: [0,27.96,55.85,76.26,90.09,103.84,133.9,156.09,189.07,206.99,217.9,230.8] },
-        { src: "audio/rec3.mp3", from: 27, to: 34, starts: [0,19.78,33.27,61,78.8,97.5,125.64,161.09] },
-      ];
-      const list = document.querySelector("#verses");
-      const status = document.querySelector("#status");
-      const playButton = document.querySelector("#play");
-      const pauseButton = document.querySelector("#pause");
-      const stopButton = document.querySelector("#stop");
-      const speed = document.querySelector("#speed");
-      let audio = null;
-      let activeVerse = 0;
-      let trackIndex = 0;
-      let startAt = null;
-
-      function showVerse(n, shouldScroll = true) {
-        if (n < 1 || n > TOTAL || n === activeVerse) return;
-        activeVerse = n;
-        document.querySelectorAll(".ayah.is-current").forEach((el) => el.classList.remove("is-current"));
-        const row = document.getElementById(`ayah-${n}`);
-        if (row) {
-          row.classList.add("is-current");
-          if (shouldScroll) row.scrollIntoView({ behavior: "smooth", block: "center" });
-        }
-        status.textContent = `در حال تلاوت آیه ${n.toLocaleString("fa-IR", {useGrouping:false})} از ${TOTAL.toLocaleString("fa-IR", {useGrouping:false})}`;
-      }
-
-      function render(verses) {
-        list.replaceChildren(...Array.from({ length: TOTAL }, (_, i) => {
-          const n = i + 1;
-          const row = document.createElement("button");
-          row.type = "button";
-          row.className = "ayah";
-          row.id = `ayah-${n}`;
-          row.setAttribute("aria-label", `پخش از آیه ${n}`);
-          const number = document.createElement("span");
-          number.className = "num";
-          number.textContent = n.toLocaleString("fa-IR", {useGrouping:false});
-          const text = document.createElement("span");
-          text.className = "text";
-          text.lang = "ar";
-          text.dir = "rtl";
-          text.textContent = verses[n] || `متن عربی آیه ${n} در داده‌های سایت موجود نیست.`;
-          row.append(number, text);
-          row.addEventListener("click", () => startAtVerse(n));
-          return row;
-        }));
-        status.textContent = "برای شروع، دکمهٔ تلاوت یا یکی از آیه‌ها را بزنید.";
-      }
-
-      async function loadVerses() {
-        try {
-          const response = await fetch("script.js");
-          if (!response.ok) throw new Error("قرائت فایل آیات ممکن نشد");
-          const source = await response.text();
-          const block = source.match(/const ARABIC\s*=\s*\{([\s\S]*?)\n\s*\};/);
-          if (!block) throw new Error("بخش متن آیات پیدا نشد");
-          const verses = {};
-          const linePattern = /^\s*(\d+)\s*:\s*("(?:\\.|[^"\\])*"),?\s*$/gm;
-          let match;
-          while ((match = linePattern.exec(block[1]))) verses[Number(match[1])] = JSON.parse(match[2]);
-          if (Object.keys(verses).length !== TOTAL) throw new Error("همهٔ ۳۴ آیه در فایل سایت پیدا نشد");
-          render(verses);
-        } catch (error) {
-          list.innerHTML = "";
-          const message = document.createElement("p");
-          message.className = "empty";
-          message.textContent = "بارگذاری متن آیات ممکن نشد. صفحه را از داخل سایت میزبانی‌شده باز کنید و دوباره تلاش کنید.";
-          list.append(message);
-          status.textContent = "";
-        }
-      }
-
-      function updateControls(playing) {
-        playButton.disabled = playing;
-        pauseButton.disabled = !playing;
-        stopButton.disabled = !audio;
-      }
-
-      function stop() {
-        if (audio) {
-          audio.pause();
-          audio.removeAttribute("src");
-          audio.load();
-        }
-        audio = null;
-        startAt = null;
-        trackIndex = 0;
-        updateControls(false);
-        status.textContent = "تلاوت متوقف شد.";
-      }
-
-      function playTrack(index, seekTo = null) {
-        trackIndex = index;
-        const track = tracks[index];
-        audio = new Audio(track.src);
-        audio.playbackRate = Number(speed.value);
-        audio.addEventListener("loadedmetadata", () => {
-          if (audio && seekTo !== null) audio.currentTime = seekTo;
-        }, { once: true });
-        audio.addEventListener("timeupdate", () => {
-          if (!audio || trackIndex !== index) return;
-          let verse = track.from;
-          for (let i = 0; i < track.starts.length; i++) {
-            if (audio.currentTime >= track.starts[i]) verse = track.from + i;
-            else break;
-          }
-          showVerse(verse);
-        });
-        audio.addEventListener("ended", () => {
-          if (index < tracks.length - 1) playTrack(index + 1);
-          else {
-            audio = null;
-            updateControls(false);
-            status.textContent = "تلاوت سوره لقمان به پایان رسید.";
-          }
-        });
-        audio.addEventListener("error", () => {
-          if (!audio) return;
-          audio = null;
-          updateControls(false);
-          status.textContent = `پخش فایل ${track.src} ممکن نشد؛ وجود فایل صوتی را بررسی کنید.`;
-        }, { once: true });
-        updateControls(true);
-        audio.play().catch(() => {
-          if (!audio) return;
-          audio = null;
-          updateControls(false);
-          status.textContent = `پخش فایل ${track.src} ممکن نشد؛ وجود فایل صوتی را بررسی کنید.`;
-        });
-      }
-
-      function startAtVerse(n) {
-        if (audio) audio.pause();
-        const index = tracks.findIndex((track) => n >= track.from && n <= track.to);
-        const track = tracks[index];
-        startAt = track.starts[n - track.from];
-        showVerse(n);
-        playTrack(index, startAt);
-      }
-
-      playButton.addEventListener("click", () => {
-        if (audio) audio.pause();
-        showVerse(1);
-        playTrack(0, tracks[0].starts[0]);
-      });
-      pauseButton.addEventListener("click", () => {
-        if (!audio) return;
-        audio.pause();
-        pauseButton.disabled = true;
-        playButton.disabled = false;
-        playButton.textContent = "▶ ادامه تلاوت";
-        status.textContent = "تلاوت مکث شد؛ برای ادامه دکمهٔ ادامه را بزنید.";
-      });
-      playButton.addEventListener("click", () => {
-        if (audio && audio.paused) {
-          audio.play().then(() => { updateControls(true); playButton.textContent = "▶ شروع تلاوت از آیه ۱"; }).catch(() => {});
-        }
-      });
-      stopButton.addEventListener("click", () => {
-        stop();
-        playButton.textContent = "▶ شروع تلاوت از آیه ۱";
-        document.querySelectorAll(".ayah.is-current").forEach((el) => el.classList.remove("is-current"));
-        activeVerse = 0;
-      });
-      speed.addEventListener("change", () => { if (audio) audio.playbackRate = Number(speed.value); });
-      loadVerses();
-    })();
-  </script>
 </body>
 </html>
