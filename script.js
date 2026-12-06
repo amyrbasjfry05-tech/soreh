@@ -243,6 +243,8 @@
   ];
 
   const TOPICS = [
+    { id: "tawhid", title: "توحید", short: "ریشه همه حکمت‌ها", verses: [13, 16, 25, 26],
+      text: "ریشه همه سفارش‌های لقمان یکتاپرستی است. او در آیه ۱۳ به فرزندش می‌گوید برای خدا شریک قرار نده و شرک را ستمی بزرگ می‌داند. آیه‌های ۱۶، ۲۵ و ۲۶ یادآوری می‌کنند که آفرینش و دانشِ بی‌پایان از آنِ خداست و هیچ کاری، حتی به کوچکی دانه خردل، از علم او پنهان نمی‌ماند." },
     { id: "gratitude", title: "شکرگزاری", short: "قدردانی از نعمت‌ها", verses: [12, 14, 31],
       text: "در آیه ۱۲، حکمتِ داده‌شده به لقمان با سپاسگزاری از خدا پیوند خورده است. شکر پیش از همه به سود خود انسان است. تمرین امروز: سه نعمت را بنویس و برای یکی از آن‌ها عملی قدردانی کن." },
     { id: "parents", title: "احترام به والدین", short: "مهربانی و قدرشناسی", verses: [14, 15],
@@ -587,7 +589,7 @@
       audio.playbackRate = Prefs.speed;
       this.audio = audio;
       this.button = button;
-      button.textContent = "⏸ توقف";
+      button.textContent = "توقف";
       button.setAttribute("aria-pressed", "true");
       const fail = () => {
         if (this.audio !== audio) return;
@@ -652,7 +654,7 @@
     const info = audioFor(verse, kind);
     if (toEnd && info.range) info.range = [info.range[0], 0];
     const base = kind === "recitation" ? "تلاوت" : "ترجمه صوتی";
-    const label = toEnd ? "▶ تلاوت از این آیه تا پایان بخش" : `▶ پخش ${base}${info.exact ? "" : " بخش"}`;
+    const label = toEnd ? "تلاوت از این آیه تا پایان بخش" : `پخش ${base}${info.exact ? "" : " بخش"}`;
     return h("button", {
       type: "button", class: "btn btn-small " + (kind === "recitation" ? "btn-green" : "btn-outline"),
       "aria-pressed": "false", "data-label": label,
@@ -665,7 +667,7 @@
   function monthAudioBar(month) {
     const audio = MONTH_AUDIO[month.id] || {};
     const mk = (kind, label) => {
-      const text = `▶ ${label}`;
+      const text = label;
       return h("button", { type: "button", class: "btn btn-small " + (kind === "recitation" ? "btn-green" : "btn-outline"),
         "aria-pressed": "false", "data-label": text,
         onclick: (e) => Player.toggle(audio[kind], e.currentTarget, null, { month, kind }) }, text);
@@ -744,7 +746,7 @@
         h("div", { class: "khatm-body" },
           h("h3", {}, "ختم سوره لقمان"),
           h("p", { class: "khatm-count" }, `آیه ${faNum(done)} از ${faNum(TOTAL_VERSES)}`),
-          h("p", { class: "hint" }, done === TOTAL_VERSES ? "ختم سوره لقمان کامل شد. 🎉" : pre ? `پیوسته تا آیه ${faNum(pre)} خوانده‌اید.` : "هنوز آیه‌ای علامت نخورده است."),
+          h("p", { class: "hint" }, done === TOTAL_VERSES ? "ختم سوره لقمان کامل شد." : pre ? `پیوسته تا آیه ${faNum(pre)} خوانده‌اید.` : "هنوز آیه‌ای علامت نخورده است."),
           h("div", { class: "btn-row khatm-form" }, input,
             h("button", { type: "button", class: "btn btn-small", onclick: apply }, "علامت تا این آیه"),
             h("button", { type: "button", class: "btn btn-outline btn-small", disabled: !done, onclick: () => { if (confirm("همه علامت‌های خوانده‌شده پاک شود؟")) Progress.clear(); } }, "پاک کردن"))));
@@ -780,7 +782,56 @@
   }
 
   /* ================= 6. صفحه‌ها ================= */
+  /* درخت حکمت لقمان: تصویرسازی خطی؛ هر شاخه یک موضوع از صفحه حکمت‌ها */
+  const TREE_LAYOUT = {
+    gratitude: [[320, 430], [400, 436], [470, 405], [545, 352]],
+    parents:   [[320, 410], [250, 420], [180, 392], [95, 345]],
+    prayer:    [[320, 335], [395, 338], [450, 300], [530, 248]],
+    patience:  [[320, 318], [250, 322], [195, 290], [115, 238]],
+    humility:  [[320, 250], [385, 245], [425, 205], [492, 150]],
+    moderation:[[320, 232], [260, 232], [225, 195], [165, 148]],
+  };
+  function wisdomTree(selectedId) {
+    const NS = "http://www.w3.org/2000/svg";
+    const el = (tag, attrs = {}, ...kids) => { const n = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v)); kids.forEach((k) => k && n.append(k)); return n; };
+    const bez = (p, t) => { const u = 1 - t; return [0, 1].map((i) => u*u*u*p[0][i] + 3*u*u*t*p[1][i] + 3*u*t*t*p[2][i] + t*t*t*p[3][i]); };
+    const ang = (p, t) => { const a = bez(p, Math.max(0, t - .02)), b = bez(p, Math.min(1, t + .02)); return Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI; };
+    const LEAF = "M0 0C5 -7 15 -7 22 0C15 7 5 7 0 0Z";
+    const svg = el("svg", { viewBox: "0 0 640 600", class: "wisdom-tree", role: "group", "aria-label": "درخت حکمت لقمان؛ هر شاخه یک موضوع است" });
+    const art = el("g", { class: "tree-art", fill: "none" });
+    art.append(el("path", { class: "tree-trunk", d: "M322 575 C316 500 330 430 320 350 C312 290 326 220 320 120" }),
+      el("path", { class: "tree-trunk-2", d: "M311 575 C306 500 318 430 309 352 C303 292 314 222 311 130" }),
+      el("path", { class: "tree-ground", d: "M200 580 H440 M240 590 H400" }),
+      el("path", { class: "tree-ground", d: "M322 575 C300 580 270 586 240 598 M322 575 C345 582 380 588 410 598" }));
+    // تاج: توحید
+    const crown = el("a", { href: "#/wisdom/tawhid", class: "tree-branch" + (selectedId === "tawhid" ? " is-on" : ""), "aria-label": "توحید" });
+    crown.append(el("title", {}, "توحید"), el("path", { class: "hit", d: "M320 350 V120" }));
+    for (let i = 0; i < 11; i++) { const a = -165 + i * 15; crown.append(el("path", { class: "leaf", d: LEAF, transform: `translate(320 118) rotate(${a}) scale(${1.5 - Math.abs(i - 5) * .08})` })); }
+    crown.append(el("text", { class: "tree-label", x: 320, y: 40, "text-anchor": "middle" }, "توحید"));
+    svg.append(art);
+    TOPICS.filter((t) => TREE_LAYOUT[t.id]).forEach((t) => {
+      const p = TREE_LAYOUT[t.id];
+      const g = el("a", { href: `#/wisdom/${t.id}`, class: "tree-branch" + (selectedId === t.id ? " is-on" : ""), "aria-label": t.title });
+      g.append(el("title", {}, t.title),
+        el("path", { class: "hit", d: `M${p[0]} C${p[1]} ${p[2]} ${p[3]}` }),
+        el("path", { class: "limb", d: `M${p[0]} C${p[1]} ${p[2]} ${p[3]}` }));
+      [.25, .4, .55, .7, .85, 1].forEach((t0, i) => {
+        const [x, y] = bez(p, t0), a = ang(p, t0);
+        g.append(el("path", { class: "leaf", d: LEAF, transform: `translate(${x} ${y}) rotate(${a + (i % 2 ? 48 : -48)}) scale(${.8 + t0 * .5})` }));
+        if (t0 === 1) g.append(el("path", { class: "leaf", d: LEAF, transform: `translate(${x} ${y}) rotate(${a}) scale(1.3)` }));
+      });
+      g.append(el("text", { class: "tree-label", x: p[3][0], y: p[3][1] + 46, "text-anchor": "middle" }, t.title));
+      svg.append(g);
+    });
+    svg.append(crown);
+    return svg;
+  }
+
   function renderHome() {
+    const it = $("#introTree");
+    if (it) it.replaceChildren(wisdomTree(), h("a", { class: "text-link", href: "#/wisdom" }, "با شاخه‌های درخت حکمت آشنا شوید ←"));
+    const hv = $("#heroVerse");
+    if (hv) { const v = Content.verse(12); hv.replaceChildren(h("span", { class: "arabic", lang: "ar" }, v.ar.split(" ").slice(0, 4).join(" ")), h("small", {}, "آیه ۱۲ سوره لقمان")); }
     $("#homeMonths").replaceChildren(...MONTHS.map(monthCard));
     mountKhatm();
     // آیه روز بر اساس تاریخ محلی؛ هر روز یک آیه به ترتیب
@@ -802,7 +853,7 @@
       if (this.audio) { this.audio.pause(); this.audio = null; }
       this.playing = false; this.paintBtn();
     },
-    paintBtn() { if (this.btn) { this.btn.textContent = this.playing ? "⏸ توقف تلاوت" : "▶ پخش تلاوت"; this.btn.setAttribute("aria-pressed", String(this.playing)); } },
+    paintBtn() { if (this.btn) { this.btn.textContent = this.playing ? "توقف تلاوت" : "پخش تلاوت"; this.btn.setAttribute("aria-pressed", String(this.playing)); } },
     highlight(n) {
       if (n === this.cur) return;
       if (this.els[this.cur]) this.els[this.cur].classList.remove("is-current");
@@ -870,7 +921,7 @@
     const night = Store.get("night", false);
     section.classList.toggle("recite-night", night);
     const nightBtn = h("button", { type: "button", class: "btn btn-outline btn-small", "aria-pressed": String(night), "aria-label": "حالت شب", title: "حالت شب",
-      onclick: (e) => { const on = section.classList.toggle("recite-night"); Store.set("night", on); e.currentTarget.setAttribute("aria-pressed", String(on)); } }, "🌙");
+      onclick: (e) => { const on = section.classList.toggle("recite-night"); Store.set("night", on); e.currentTarget.setAttribute("aria-pressed", String(on)); } }, "حالت شب");
     const follow = h("label", { class: "chip-check" }, h("input", { type: "checkbox", checked: true, onchange: (e) => { Recite.follow = e.target.checked; } }), " دنبال کردن خودکار");
     $("#reciteControls").replaceChildren(Recite.btn,
       h("button", { type: "button", class: "btn btn-outline btn-small", onclick: () => Recite.skip(-1) }, "→ آیه قبل"),
@@ -898,9 +949,10 @@
         const n = m.from + i, v = Content.verse(n);
         const d = h("details", { class: "card tafsir-item", id: `tafsir-${n}` },
           h("summary", {}, `آیه ${faNum(n)}`),
-          h("p", { class: "arabic" }, v.ar),
-          tafsirList(n),
-          h("a", { class: "text-link", href: `#/verses/${n}` }, "رفتن به آیه ←"));
+          h("div", { class: "tafsir-body" },
+            h("p", { class: "arabic" }, v.ar),
+            h("div", { class: "tafsir-notes" }, tafsirList(n),
+              h("a", { class: "text-link", href: `#/verses/${n}` }, "رفتن به آیه ←"))));
         if (n === sel) d.open = true;
         return d;
       }))));
@@ -968,13 +1020,13 @@
 
   function renderWisdom(param) {
     const selected = TOPICS.find((t) => t.id === param);
-    $("#topicGrid").replaceChildren(...TOPICS.map((t) => h("button", {
-      type: "button", class: "card topic-card" + (selected ? "" : " reveal"), "aria-pressed": String(selected === t),
-      onclick: () => { location.hash = `#/wisdom/${t.id}`; },
-    }, h("div", { class: "topic-icon", "aria-hidden": "true" }), h("strong", {}, t.title), h("span", {}, t.short))));
+    $("#topicGrid").replaceChildren(
+      h("div", { class: "wisdom-tree-wrap" }, wisdomTree(selected && selected.id)),
+      h("ol", { class: "topic-index" }, ...TOPICS.map((t) => h("li", {},
+        h("a", { href: `#/wisdom/${t.id}`, "aria-current": selected === t ? "true" : null }, h("strong", {}, t.title), h("span", {}, t.short))))));
 
     if (!selected) { $("#topicDetail").replaceChildren(); return; }
-    const detail = h("article", { class: "card topic-detail" },
+    const detail = h("article", { class: "topic-detail" },
       h("h2", {}, selected.title),
       h("p", {}, selected.text),
       h("h3", {}, "آیات مرتبط"),
@@ -1130,7 +1182,7 @@
       toQuizTop();
       const tick = () => {
         const left = Math.max(0, Math.ceil((s.deadline - Date.now()) / 1000));
-        timeLabel.textContent = `⏱ ${faNum(left)} ثانیه`;
+        timeLabel.textContent = `${faNum(left)} ثانیه`;
         timeLabel.classList.toggle("is-low", left <= 10);
         if (left === 0) this.answer(-1);
       };
@@ -1192,7 +1244,7 @@
           h("p", {}, `${faNum(result.correct)} پاسخ درست از ${faNum(result.total)} سؤال • زمان: ${formatTime(result.seconds)}`),
           h("div", { class: "btn-row" },
             h("button", { type: "button", class: "btn btn-green", onclick: () => this.renderStart() }, "امتحان دیگر"),
-            !isReview && h("button", { type: "button", class: "btn btn-outline", onclick: () => printCertificate(result) }, "🎓 گواهی شرکت (چاپ)"),
+            !isReview && h("button", { type: "button", class: "btn btn-outline", onclick: () => printCertificate(result) }, "گواهی شرکت (چاپ)"),
             h("a", { class: "btn btn-outline", href: "#/verses" }, "مرور آیات"))),
         review,
         top.length ? h("div", { class: "card", style: "margin-top:1.2rem" },
@@ -1338,7 +1390,7 @@
       field("شماره آیه", select), field("مسیر یا نشانی فایل", url),
       h("div", { class: "btn-row" },
         h("button", { type: "button", class: "btn btn-green", onclick: () => saved(Content.saveVerse(Number(select.value), { audio: url.value.trim() })) }, "ذخیره"),
-        h("button", { type: "button", class: "btn btn-outline", onclick: (e) => Player.toggle(url.value.trim(), e.currentTarget) }, "▶ پخش"),
+        h("button", { type: "button", class: "btn btn-outline", onclick: (e) => Player.toggle(url.value.trim(), e.currentTarget) }, "پخش"),
         h("button", { type: "button", class: "btn btn-outline", onclick: () => {
           const draft = Content.draft();
           draft.verses = draft.verses || {};
@@ -1380,7 +1432,7 @@
         h("strong", {}, `آیه ${faNum(n)} `),
         field("شروع (ثانیه)", inputs[n]),
         h("div", { class: "btn-row" },
-          h("button", { type: "button", class: "btn btn-outline btn-small", onclick: () => { inputs[n].value = player.currentTime.toFixed(1); } }, "⏱ ثبت زمان فعلی پخش‌کننده"),
+          h("button", { type: "button", class: "btn btn-outline btn-small", onclick: () => { inputs[n].value = player.currentTime.toFixed(1); } }, "ثبت زمان فعلی پخش‌کننده"),
           h("button", { type: "button", class: "btn btn-outline btn-small", onclick: () => {
             const start = Number(inputs[n].value);
             const next = verses[i + 1] !== undefined ? Number(inputs[verses[i + 1]].value) : 0;
@@ -1389,7 +1441,7 @@
               const stopAt = () => { if (player.currentTime >= next) { player.pause(); player.removeEventListener("timeupdate", stopAt); } };
               player.addEventListener("timeupdate", stopAt);
             }
-          } }, "▶ شنیدن همین آیه"))));
+          } }, "شنیدن همین آیه"))));
 
       holder.replaceChildren(
         h("p", {}, "فایل را پخش کنید و هنگام شروع هر آیه دکمه «ثبت زمان فعلی» را بزنید؛ یا ابتدا «حدس اولیه» را بزنید و فقط اصلاح کنید. آیه آخر تا پایان فایل پخش می‌شود."),
@@ -1634,11 +1686,15 @@
     });
     // ابزار خواندن: سرعت پخش و اندازه خط
     const tools = $("#readerTools");
+    let toolsOpen = false;
     const paintTools = () => {
       const speeds = [0.75, 1, 1.25].map((v) => h("button", { type: "button", class: "chip", "aria-pressed": String(Prefs.speed === v),
         onclick: () => { Prefs.speed = v; Store.set("speed", v); Prefs.apply(); paintTools(); } }, `${faNum(v)}×`));
       const step = (delta) => { Prefs.fs = Math.min(1.6, Math.max(0.8, Math.round((Prefs.fs + delta) * 10) / 10)); Store.set("fs", Prefs.fs); Prefs.apply(); paintTools(); };
+      tools.classList.toggle("is-open", toolsOpen);
       tools.replaceChildren(
+        h("button", { type: "button", class: "btn btn-outline btn-small tools-toggle", "aria-expanded": String(toolsOpen),
+          onclick: () => { toolsOpen = !toolsOpen; paintTools(); } }, toolsOpen ? "بستن تنظیمات" : "تنظیمات پخش و نمایش"),
         h("div", { class: "chips", role: "group", "aria-label": "سرعت پخش" }, h("strong", {}, "سرعت پخش: "), ...speeds),
         h("div", { class: "chips", role: "group", "aria-label": "تکرار آیه" }, h("strong", {}, "تکرار آیه: "),
           ...REPEATS.map((v) => h("button", { type: "button", class: "chip", "aria-pressed": String(Prefs.repeat === v),
@@ -1646,6 +1702,7 @@
         h("div", { class: "chips", role: "group", "aria-label": "اندازه خط" }, h("strong", {}, "اندازه خط: "),
           h("button", { type: "button", class: "chip", "aria-label": "کوچک‌تر", disabled: Prefs.fs <= 0.8, onclick: () => step(-0.1) }, "A−"),
           h("button", { type: "button", class: "chip", "aria-label": "بزرگ‌تر", disabled: Prefs.fs >= 1.6, onclick: () => step(0.1) }, "A+")));
+      if (tools._offline) tools.append(tools._offline);   // ردیف صوت آفلاین با هر بازترسیم حفظ شود
     };
     paintTools();
     Prefs.apply();
@@ -1665,7 +1722,7 @@
     const AUDIO_CACHE = "luqman-audio-v1";
     const urls = [...new Set(Object.values(MONTH_AUDIO).flatMap((m) => Object.values(m)))].map((p) => new URL(p, location.href).href);
     const row = h("div", { class: "offline-row" });
-    tools.append(row);
+    tools._offline = row; tools.append(row);
     const state = { busy: false, msg: "" };
     async function status() {
       const c = await caches.open(AUDIO_CACHE);
