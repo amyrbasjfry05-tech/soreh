@@ -925,12 +925,13 @@
     const night = Store.get("night", false);
     section.classList.toggle("recite-night", night);
     const nightBtn = h("button", { type: "button", class: "btn btn-outline btn-small", "aria-pressed": String(night), "aria-label": "حالت شب", title: "حالت شب",
-      onclick: (e) => { const on = section.classList.toggle("recite-night"); Store.set("night", on); e.currentTarget.setAttribute("aria-pressed", String(on)); } }, "حالت شب");
+      onclick: (e) => { const on = section.classList.toggle("recite-night"); Store.set("night", on); e.currentTarget.setAttribute("aria-pressed", String(on)); } }, "شب");
     const follow = h("label", { class: "chip-check" }, h("input", { type: "checkbox", checked: true, onchange: (e) => { Recite.follow = e.target.checked; } }), " دنبال کردن خودکار");
     $("#reciteControls").replaceChildren(Recite.btn,
-      h("button", { type: "button", class: "btn btn-outline btn-small", onclick: () => Recite.skip(-1) }, "→ آیه قبل"),
-      h("button", { type: "button", class: "btn btn-outline btn-small", onclick: () => Recite.skip(1) }, "آیه بعد ←"),
-      repSel, nightBtn, follow, Recite.status);
+      h("button", { type: "button", class: "btn btn-outline btn-small", onclick: () => Recite.skip(-1) }, "→ قبل"),
+      h("button", { type: "button", class: "btn btn-outline btn-small", onclick: () => Recite.skip(1) }, "بعد ←"),
+      nightBtn);
+    $("#reciteMore").replaceChildren(repSel, follow, Recite.status);
     Recite.paintBtn();
     const basmala = h("p", { class: "arabic recite-verse recite-basmala", lang: "ar" }, "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم");
     Recite.els[0] = basmala;
