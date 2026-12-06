@@ -741,3 +741,12 @@ a.card:hover, button.card:hover { transform: none; box-shadow: none; border-colo
 [data-view="recite"] .container.section { padding-top: 1rem; }
 .recite-controls { top: 70px; }
 @media (max-width: 760px) { .recite-controls { top: 70px; } [data-view="recite"] .page-head { padding-block: .8rem .6rem; } }
+
+/* نوار تلاوت: یک ردیف کوچک و چسبیده؛ گزینه‌های کم‌استفاده زیرش و بدون چسبیدن */
+.recite-controls { flex-wrap: nowrap; gap: .5rem; padding: .5rem 0; }
+.recite-controls .btn { white-space: nowrap; }
+.recite-more { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; padding: .6rem 0; border-bottom: 1px solid var(--rule); }
+@media (max-width: 760px) {
+  .recite-controls .btn-green { flex: 1 1 auto; min-height: 44px; }
+  .recite-controls .btn-small { padding-inline: .7rem; min-height: 44px; }
+}
