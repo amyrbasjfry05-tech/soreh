@@ -862,7 +862,11 @@
       if (!el) return;
       el.classList.add("is-current");
       if (this.status) this.status.textContent = n ? `آیه ${faNum(n)} از ${faNum(TOTAL_VERSES)}` : "بسم الله";
-      if (this.follow) el.scrollIntoView({ block: "center", behavior: "smooth" });
+      if (this.follow) {
+        // اگر آیه از قبل در دید است صفحه تکان نخورد؛ فقط وقتی بیرون رفت به آن می‌رویم
+        const r = el.getBoundingClientRect(), bar = (document.querySelector("#reciteControls") || {}).offsetHeight || 0, top = 70 + bar;
+        if (r.top < top || r.bottom > innerHeight - 20) window.scrollBy({ top: r.top - innerHeight * 0.35, behavior: "smooth" });
+      }
       if (n) Progress.markUpTo(n);
     },
     play(n) {
