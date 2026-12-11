@@ -2,9 +2,10 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
+  <script>try{if(JSON.parse(localStorage.getItem("luqman.night")))document.documentElement.dataset.theme="dark"}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="جشنواره قرآنی مدرسه: سفر با سوره لقمان. سه ماه، یک سوره، کلی درس برای زندگی.">
-  <meta name="theme-color" content="#0b3b30">
+  <meta name="description" content="جشنواره قرآنی مدرسه: سفر با سوره لقمان. سه ماه، یک سوره، درس‌های بسیار برای زندگی.">
+  <meta name="theme-color" content="#F2EDE1">
   <title>سفر با سوره لقمان</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b3b30'/%3E%3Cpath fill='%23d9b86c' d='M32 8l7 10 12-1-1 12 10 7-10 7 1 12-12-1-7 10-7-10-12 1 1-12-10-7 10-7-1-12 12 1z'/%3E%3C/svg%3E">
   <!-- فونت خارجی؛ بدون اینترنت از فونت سیستم استفاده می‌شود -->
@@ -22,6 +23,7 @@
         <span class="logo-mark" aria-hidden="true"></span>
         <span>سفر با سوره لقمان</span>
       </a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="تغییر میان حالت روز و شب" aria-pressed="false"></button>
       <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="باز و بسته کردن منو">
         <span></span><span></span><span></span>
       </button>
@@ -51,7 +53,7 @@
           <div class="hero-main">
             <p class="eyebrow">جشنواره قرآنی مدرسه</p>
             <h1><span class="thin">سفر با</span> سوره لقمان</h1>
-            <p class="slogan">سه ماه، یک سوره، کلی درس برای زندگی</p>
+            <p class="slogan">سه ماه، یک سوره، درس‌های بسیار برای زندگی</p>
             <p class="hero-text">گاهی یک آیه می‌تواند مسیر زندگی انسان را تغییر دهد.</p>
             <a class="btn btn-gold btn-large" href="#/path">شروع سفر</a>
           </div>
@@ -235,7 +237,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p><strong>سفر با سوره لقمان</strong><br>سه ماه، یک سوره، کلی درس برای زندگی</p>
+      <p><strong>سفر با سوره لقمان</strong><br>سه ماه، یک سوره، درس‌های بسیار برای زندگی</p>
       <nav aria-label="پیوندهای پایین صفحه">
         <a href="#/verses">آرشیو آیات</a>
         <a href="#/quiz">مسابقه</a>
