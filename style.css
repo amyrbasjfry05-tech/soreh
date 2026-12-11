@@ -750,3 +750,58 @@ a.card:hover, button.card:hover { transform: none; box-shadow: none; border-colo
   .recite-controls .btn-green { flex: 1 1 auto; min-height: 44px; }
   .recite-controls .btn-small { padding-inline: .7rem; min-height: 44px; }
 }
+
+/* =====================================================
+   دکمه ماه و خورشید در سرصفحه
+   ===================================================== */
+.theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--ink); background: transparent; color: var(--ink); border-radius: 2px; cursor: pointer; order: 3; margin-inline-start: .6rem; }
+.theme-toggle:hover { background: var(--paper-2); }
+.header-inner .logo { margin-inline-end: auto; }
+@media (max-width: 1000px) { .theme-toggle { order: 3; } .menu-toggle { order: 4; margin-inline-start: .5rem; } }
+
+/* =====================================================
+   حالت شب: همان نشریه، روی کاغذِ تیره
+   ===================================================== */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #121a17; --paper-2: #1c2823; --page: #18231f;
+  --ink: #ece5d2; --muted: #a9b3ac; --rule: #33443d;
+  --accent: #8fc2b4; --ochre: #e0955a; --sage: #8C9B7A;
+  --cream: #121a17; --white: #18231f;
+  --green-900: #0c1311; --green-800: #1d4a43; --green-700: #2a6359; --green-100: #1c2823;
+  --gold-500: #e0955a; --gold-400: #e0955a; --gold-200: #3a2e22; --gold-text: #e6b07f;
+}
+html[data-theme="dark"] body { background: var(--paper); color: var(--ink); }
+html[data-theme="dark"] .btn-green, html[data-theme="dark"] .recite-controls .btn-green { background: #2a6359; color: #fff; }
+html[data-theme="dark"] .btn-green:hover:not(:disabled) { background: #347a6e; }
+html[data-theme="dark"] .btn-gold { background: #b9672b; color: #fff; }
+html[data-theme="dark"] .btn-outline { color: var(--ink); border-color: var(--ink); }
+html[data-theme="dark"] .hero-text, html[data-theme="dark"] .page-head p { color: #c4bfae; }
+html[data-theme="dark"] .hero h1, html[data-theme="dark"] .page-head h1 { color: var(--ink); }
+html[data-theme="dark"] .site-header { background: var(--paper); }
+html[data-theme="dark"] .site-footer { background: #0c1311; color: var(--ink); border-top: 1px solid var(--rule); }
+html[data-theme="dark"] .site-footer a { color: #e6b07f; }
+html[data-theme="dark"] input, html[data-theme="dark"] select, html[data-theme="dark"] textarea, html[data-theme="dark"] .khatm-input, html[data-theme="dark"] .recite-select { background: var(--page); color: var(--ink); border-color: #4a5d55; }
+html[data-theme="dark"] .chip { background: var(--page); color: var(--ink); border-color: #4a5d55; }
+html[data-theme="dark"] .chip[aria-pressed="true"] { background: #2a6359; color: #fff; border-color: #2a6359; }
+html[data-theme="dark"] .recite-verse.is-current { background: #3a3019; }
+html[data-theme="dark"] .recite-verse:hover { background: var(--paper-2); }
+html[data-theme="dark"] .arabic, html[data-theme="dark"] .hero-verse, html[data-theme="dark"] .recite-text, html[data-theme="dark"] .daily .arabic { color: #f2ead2; }
+html[data-theme="dark"] .hero-verse { color: #bfe0d6; }
+html[data-theme="dark"] .month-card.is-active::before { background: var(--ochre); }
+html[data-theme="dark"] .khatm .donut-bg { stroke: var(--rule); }
+html[data-theme="dark"] .khatm .donut-fg { stroke: var(--ochre); }
+html[data-theme="dark"] .option { color: var(--ink); border-color: #5a6d65; }
+html[data-theme="dark"] .option:hover:not(:disabled) { background: var(--paper-2); }
+html[data-theme="dark"] .option.is-correct { background: #1f3b31; border-color: #5fa58f; }
+html[data-theme="dark"] .option.is-wrong { background: #402a1d; border-color: var(--ochre); }
+html[data-theme="dark"] .wall-item { background-color: var(--page); background-image: repeating-linear-gradient(transparent 0 31px, #2c3a34 31px 32px); }
+html[data-theme="dark"] .wisdom-tree .tree-label { stroke: var(--paper); }
+html[data-theme="dark"] .wisdom-tree .tree-trunk, html[data-theme="dark"] .wisdom-tree .tree-trunk-2, html[data-theme="dark"] .wisdom-tree .limb, html[data-theme="dark"] .wisdom-tree .tree-ground { stroke: var(--accent); }
+html[data-theme="dark"] .card.exam-all { background: none; border-color: var(--rule); }
+html[data-theme="dark"] .card.exam-all strong { color: var(--ochre); }
+html[data-theme="dark"] .card.exam-all span:not(.badge) { color: var(--ink); }
+html[data-theme="dark"] .main-nav > a[aria-current="page"] { color: var(--accent); }
+html[data-theme="dark"] .toast { background: #ece5d2; color: #121a17; }
+html[data-theme="dark"] .message-box, html[data-theme="dark"] .tafsir-box { color: var(--ink); }
+html[data-theme="dark"] .placeholder, html[data-theme="dark"] .notice { background: var(--paper-2); color: var(--ink); }
