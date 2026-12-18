@@ -34,13 +34,6 @@
         <span class="logo-mark" aria-hidden="true"></span>
         <span>سفر با سوره لقمان</span>
       </a>
-      <button class="scene-btn" id="sceneToggle" type="button" data-scene-open aria-haspopup="dialog" aria-controls="sceneView" aria-label="نمای سه‌بعدی" title="نمای سه‌بعدی">
-        <svg class="scene-btn-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 2.5l2.4 5.6L20 6.4l-1.7 5.6L23.5 12l-5.2 4 1.7 5.6-5.6-1.7L12 21.5l-2.4-1.6L4 21.6l1.7-5.6L.5 12l5.2-4L4 6.4l5.6 1.7z"/>
-          <circle cx="12" cy="12" r="2.6"/>
-        </svg>
-        <span class="scene-btn-label">نمای سه‌بعدی</span>
-      </button>
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="تغییر میان حالت روز و شب" aria-pressed="false"></button>
       <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="باز و بسته کردن منو">
         <span></span><span></span><span></span>
@@ -77,7 +70,6 @@
             <p class="hero-text">گاهی یک آیه می‌تواند مسیر زندگی انسان را تغییر دهد.</p>
             <div class="hero-actions">
               <a class="btn btn-gold btn-large" href="#/path">شروع سفر</a>
-              <button class="btn btn-glass btn-large" type="button" data-scene-open aria-haspopup="dialog" aria-controls="sceneView">نمای سه‌بعدی</button>
             </div>
           </div>
           <p class="hero-verse" id="heroVerse" aria-hidden="true"></p>
@@ -271,20 +263,6 @@
   <div id="certificate" aria-hidden="true"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- نمای سه‌بعدی: صحنه تمام‌صفحه WebGL با جایگزین ساده -->
-  <div class="scene-view" id="sceneView" role="dialog" aria-modal="true" aria-label="نمای سه‌بعدی" hidden>
-    <canvas class="scene-canvas" id="sceneCanvas" role="img" aria-label="آسمان ستاره‌ای و ستاره هشت‌پر چرخان"></canvas>
-    <div class="scene-fallback" id="sceneFallback" hidden aria-hidden="true">
-      <span class="scene-fallback-stars"></span>
-      <span class="scene-fallback-ring"></span>
-      <span class="scene-fallback-star"></span>
-    </div>
-    <div class="scene-ui">
-      <p class="scene-title">نمای سه‌بعدی</p>
-      <button class="scene-exit" id="sceneExit" type="button" aria-label="بستن نمای سه‌بعدی">بستن <span aria-hidden="true">✕</span></button>
-    </div>
-    <p class="scene-hint">آسمان ستاره‌ای و ستاره هشت‌پر چرخان — برای خروج کلید Esc را بزنید.</p>
-  </div>
 
   <script src="script.js"></script>
 </body>
