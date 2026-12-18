@@ -3,7 +3,7 @@
    تم روز: شنی گرم روشن · تم شب: سرمه‌ای عمیق با فیروزه‌ای و طلایی
    بدون کتابخانه خارجی · فصل‌بندی: ۱) متغیرها ۲) پایه ۳) پس‌زمینه
    ۴) هدر و منو ۵) دکمه‌ها و فرم‌ها ۶) کارت‌ها و صفحه‌ها
-   ۷) بخش‌های صفحه ۸) نمای سه‌بعدی ۹) چاپ ۱۰) ریسپانسیو و حرکت
+   ۷) بخش‌های صفحه ۸) چاپ ۹) ریسپانسیو و حرکت ۱۰) سه‌بعدی‌بودن گزینه‌ها
    ============================================================ */
 
 /* ---------- ۱) متغیرهای تم روز (شنی گرم) ---------- */
@@ -245,19 +245,6 @@ html[data-theme="dark"] .orb-3 { opacity: .26; }
 }
 .main-nav .btn { margin-inline-start: .5rem; }
 
-.scene-btn {
-  order: 2; display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
-  min-width: 44px; min-height: 44px; padding: .3rem .55rem;
-  border: 1px solid var(--gold-border); border-radius: 999px;
-  background: linear-gradient(140deg, var(--gold-soft), var(--teal-soft));
-  color: var(--gold-ink); font-weight: 700; font-size: .84rem; cursor: pointer;
-  transition: transform .2s ease, box-shadow .25s ease, border-color .2s ease;
-  -webkit-tap-highlight-color: transparent;
-}
-.scene-btn:hover { transform: translateY(-1px); box-shadow: var(--glow-gold); border-color: var(--gold); }
-.scene-btn:active { transform: scale(.97); }
-.scene-btn-icon { flex: 0 0 auto; animation: slowspin 26s linear infinite; }
-.scene-btn-label { display: none; white-space: nowrap; }
 
 .theme-toggle {
   order: 3; display: inline-flex; align-items: center; justify-content: center;
@@ -304,7 +291,6 @@ html[data-theme="dark"] .orb-3 { opacity: .26; }
   .main-nav .btn { margin: .95rem 0 0; min-height: 48px; }
 }
 @media (min-width: 1100px) { .menu-toggle { display: none; } }
-@media (min-width: 1280px) { .scene-btn-label { display: inline; } .scene-btn { padding-inline: .75rem .95rem; } }
 
 /* ---------- ۵) دکمه‌ها، چیپ‌ها و فرم‌ها ---------- */
 .btn {
@@ -924,65 +910,8 @@ th { color: var(--gold-ink); font-weight: 700; }
 }
 .toast.is-visible { opacity: 1; visibility: visible; transform: translateY(0); }
 
-/* ---------- ۸) نمای سهبعدی ---------- */
-.scene-view { position: fixed; inset: 0; z-index: 120; background: #030714; overflow: hidden; isolation: isolate; }
-.scene-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.scene-fallback { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(80% 80% at 50% 45%, #0b1a3f 0%, #060d22 55%, #02050f 100%); }
-.scene-fallback[hidden] { display: none; }
-.scene-fallback-stars {
-  position: absolute; inset: 0; background-image: var(--stars-bg); background-size: 260px 260px;
-  opacity: .9; animation: twinkle 6s ease-in-out infinite alternate;
-}
-.scene-fallback-ring {
-  position: absolute; left: 50%; top: 50%; width: min(78vmin, 560px); aspect-ratio: 1;
-  transform: translate(-50%, -50%); border: 1px solid rgba(242, 198, 109, .5); border-radius: 50%;
-  box-shadow: 0 0 60px rgba(63, 224, 208, .18), inset 0 0 60px rgba(63, 224, 208, .12);
-}
-.scene-fallback-ring::before, .scene-fallback-ring::after {
-  content: ""; position: absolute; left: 50%; top: 50%;
-  width: 72%; aspect-ratio: 1; transform: translate(-50%, -50%);
-  border: 1px solid rgba(242, 198, 109, .45); border-radius: 18px;
-}
-.scene-fallback-ring::before { transform: translate(-50%, -50%) rotate(0deg); }
-.scene-fallback-ring::after { transform: translate(-50%, -50%) rotate(45deg); }
-.scene-fallback-star {
-  position: absolute; left: 50%; top: 50%; width: min(46vmin, 330px); aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  background: linear-gradient(140deg, #7cf7ea, #f2c66d 78%);
-  clip-path: var(--star8); opacity: .92;
-  filter: drop-shadow(0 0 46px rgba(242, 198, 109, .55)) drop-shadow(0 0 60px rgba(63, 224, 208, .4));
-  animation: sceneSpin 26s linear infinite;
-}
-.scene-ui {
-  position: absolute; inset: 0 0 auto; z-index: 2;
-  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-  padding: calc(env(safe-area-inset-top, 0px) + .9rem) 1.1rem .5rem;
-  pointer-events: none;
-}
-.scene-ui > * { pointer-events: auto; }
-.scene-title {
-  margin: 0; color: #ffe9bd; font-weight: 800; font-size: 1rem;
-  padding: .35rem .95rem; border-radius: 999px;
-  background: rgba(5, 11, 26, .55); border: 1px solid rgba(242, 198, 109, .38);
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-}
-.scene-exit {
-  display: inline-flex; align-items: center; gap: .45rem; min-height: 46px; padding: .45rem 1.2rem;
-  border: 1px solid rgba(242, 198, 109, .62); border-radius: 999px;
-  background: rgba(6, 12, 28, .68); color: #ffe6b0; font-weight: 700; cursor: pointer;
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-  transition: transform .2s ease, box-shadow .25s ease, background-color .2s ease;
-}
-.scene-exit:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(63, 224, 208, .5), 0 12px 30px -12px rgba(63, 224, 208, .5); background: rgba(9, 20, 42, .85); }
-.scene-exit:focus-visible { outline: 3px solid #7cf7ea; outline-offset: 3px; }
-.scene-hint {
-  position: absolute; bottom: calc(env(safe-area-inset-bottom, 0px) + 1rem); inset-inline: 1rem; z-index: 2;
-  margin: 0; text-align: center; color: rgba(224, 238, 255, .78); font-size: .82rem; line-height: 1.8;
-  pointer-events: none;
-}
-body.scene-open { overflow: hidden; }
 
-/* ---------- ۹) چاپ گواهی ---------- */
+/* ---------- ۸) چاپ گواهی ---------- */
 #certificate { display: none; }
 @media print {
   body.printing-cert > *:not(#certificate) { display: none !important; }
@@ -1077,8 +1006,6 @@ body.scene-open { overflow: hidden; }
   .score-big { font-size: 2.6rem; }
   .section-title { gap: .5rem; }
   .recite-verse { font-size: calc(1.4rem * var(--fs, 1)); }
-  .scene-title { font-size: .9rem; }
-  .scene-hint { font-size: .76rem; }
 }
 @media (min-width: 761px) and (max-width: 1099px) {
   .topic-grid { grid-template-columns: 1fr; }
@@ -1096,7 +1023,6 @@ body.scene-open { overflow: hidden; }
 @keyframes patternSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 @keyframes haloSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 @keyframes slowspin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-@keyframes sceneSpin { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
 @keyframes breathe { from { scale: 1; } to { scale: 1.14; } }
 @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
 .reveal { animation: rise .65s cubic-bezier(.2, .7, .2, 1) both; }
@@ -1105,10 +1031,120 @@ body.scene-open { overflow: hidden; }
 
 /* دکمه ماه/خورشید و هدر در نمای چسبان */
 .header-inner .logo { order: 0; }
+/* ---------- ۱۰) سه‌بعدی‌بودن خود گزینه‌ها، دکمه‌ها و منوها ---------- */
+:root {
+  --lip: #c9b795;
+  --lip-teal: #0a4f4a;
+  --lip-gold: #8a5a10;
+  --lip-ok: #1b7a55;
+  --lip-bad: #a82626;
+  --face-hi: rgba(255, 255, 255, .62);
+}
+html[data-theme="dark"] {
+  --lip: #1c2c4d;
+  --lip-teal: #0a6b64;
+  --lip-gold: #8a5f18;
+  --lip-ok: #1f6f52;
+  --lip-bad: #7a2626;
+  --face-hi: rgba(255, 255, 255, .22);
+}
+
+.btn, .chip, .option, .theme-toggle, .menu-toggle, .main-nav > a:not(.btn) {
+  transform: translateZ(0);
+  transition: transform .16s cubic-bezier(.2, .7, .2, 1), box-shadow .18s ease, background-color .2s ease, border-color .2s ease, color .2s ease, filter .2s ease;
+}
+
+/* دکمه‌ها: سطح برجسته با لبهٔ ضخیم پایین؛ با hover بلند می‌شوند و با فشار پایین می‌روند */
+.btn-gold { --btn-lip: var(--lip-gold); --btn-glow: rgba(120, 80, 15, .55); }
+.btn-green { --btn-lip: var(--lip-teal); --btn-glow: rgba(10, 80, 75, .55); }
+html[data-theme="dark"] .btn-gold { --btn-glow: rgba(242, 198, 109, .3); }
+html[data-theme="dark"] .btn-green { --btn-glow: rgba(63, 224, 208, .28); }
+.btn:not(:disabled) {
+  box-shadow: 0 5px 0 var(--btn-lip, var(--lip)), 0 14px 24px -14px var(--btn-glow, rgba(28, 40, 78, .4)), inset 0 1px 0 var(--face-hi);
+}
+.btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 0 var(--btn-lip, var(--lip)), 0 24px 32px -14px var(--btn-glow, rgba(28, 40, 78, .45)), inset 0 1px 0 var(--face-hi);
+}
+.btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--btn-lip, var(--lip)), 0 6px 10px -8px var(--btn-glow, rgba(28, 40, 78, .4)), inset 0 2px 6px rgba(0, 0, 0, .18);
+}
+
+/* چیپ‌ها */
+.chip:not(:disabled) { box-shadow: 0 3px 0 var(--lip), 0 8px 14px -9px rgba(28, 40, 78, .32), inset 0 1px 0 var(--face-hi); }
+.chip:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 5px 0 var(--lip), 0 12px 16px -9px rgba(28, 40, 78, .38), inset 0 1px 0 var(--face-hi); }
+.chip:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--lip), inset 0 2px 4px rgba(0, 0, 0, .14); }
+.chip[aria-pressed="true"], .chip[aria-selected="true"] {
+  box-shadow: 0 3px 0 var(--lip-teal), 0 10px 16px -9px rgba(10, 80, 75, .5), inset 0 1px 0 var(--face-hi);
+}
+
+/* گزینه‌های مسابقه */
+.option:not(:disabled) { box-shadow: 0 5px 0 var(--lip), 0 12px 18px -12px rgba(28, 40, 78, .38), inset 0 1px 0 var(--face-hi); }
+.option:hover:not(:disabled) { transform: translateX(-4px) translateY(-2px); box-shadow: 0 7px 0 var(--lip), 0 16px 22px -12px rgba(28, 40, 78, .42), inset 0 1px 0 var(--face-hi); }
+.option:active:not(:disabled) { transform: translateX(-2px) translateY(3px); box-shadow: 0 2px 0 var(--lip), inset 0 2px 4px rgba(0, 0, 0, .14); }
+.option.is-correct { box-shadow: 0 5px 0 var(--lip-ok), 0 12px 18px -12px rgba(27, 122, 85, .45), inset 0 1px 0 var(--face-hi); }
+.option.is-wrong { box-shadow: 0 5px 0 var(--lip-bad), 0 12px 18px -12px rgba(168, 38, 38, .45), inset 0 1px 0 var(--face-hi); }
+
+/* دکمه‌های تم و منو */
+.theme-toggle, .menu-toggle { box-shadow: 0 3px 0 var(--lip), 0 8px 14px -9px rgba(28, 40, 78, .32), inset 0 1px 0 var(--face-hi); }
+.theme-toggle:hover { transform: translateY(-2px); box-shadow: 0 5px 0 var(--lip), 0 12px 16px -9px rgba(28, 40, 78, .38), inset 0 1px 0 var(--face-hi); }
+.theme-toggle:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--lip), inset 0 2px 4px rgba(0, 0, 0, .14); }
+
+/* گزینه‌های منو: در دسکتاپ دکمه‌های برجستهٔ سه‌بعدی، در موبایل ردیف‌های برجسته */
+@media (min-width: 1100px) {
+  .main-nav > a:not(.btn) {
+    margin-inline: 1.5px;
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, var(--surface-hi), var(--surface));
+    box-shadow: 0 3px 0 var(--lip), 0 8px 12px -9px rgba(28, 40, 78, .3), inset 0 1px 0 var(--face-hi);
+  }
+  .main-nav > a:not(.btn):hover {
+    color: var(--teal-ink); border-color: var(--teal);
+    background: linear-gradient(180deg, var(--surface-hi), var(--surface));
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 var(--lip), 0 12px 16px -10px rgba(28, 40, 78, .35), inset 0 1px 0 var(--face-hi);
+  }
+  .main-nav > a:not(.btn):active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--lip), inset 0 2px 4px rgba(0, 0, 0, .12);
+  }
+  .main-nav > a[aria-current="page"] {
+    color: var(--btn-teal-text); font-weight: 700; border-color: transparent;
+    background: linear-gradient(180deg, var(--teal-btn-a), var(--teal-btn-b));
+    box-shadow: 0 3px 0 var(--lip-teal), 0 8px 12px -9px rgba(10, 80, 75, .42), inset 0 1px 0 var(--face-hi);
+  }
+  .main-nav > a[aria-current="page"]::after { display: none; }
+}
+@media (max-width: 1099px) {
+  .main-nav > a:not(.btn) {
+    margin-block: .28rem; padding-inline: .85rem;
+    border: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 12px;
+    background: linear-gradient(180deg, var(--surface-hi), var(--surface));
+    box-shadow: 0 3px 0 var(--lip), 0 8px 12px -9px rgba(28, 40, 78, .3), inset 0 1px 0 var(--face-hi);
+  }
+  .main-nav > a:not(.btn):hover { background: linear-gradient(180deg, var(--surface-hi), var(--surface)); border-color: var(--teal); }
+  .main-nav > a:not(.btn):active { transform: translateY(2px); box-shadow: 0 1px 0 var(--lip), inset 0 2px 4px rgba(0, 0, 0, .12); }
+  .main-nav > a[aria-current="page"] {
+    color: var(--btn-teal-text); border-color: transparent;
+    background: linear-gradient(180deg, var(--teal-btn-a), var(--teal-btn-b));
+    box-shadow: 0 3px 0 var(--lip-teal), 0 8px 12px -9px rgba(10, 80, 75, .42), inset 0 1px 0 var(--face-hi);
+  }
+}
+
+/* تیلت نرم موس روی خود دکمه‌ها و گزینه‌ها */
+.btn.is-tilting:not(:disabled), .btn.is-tilting:hover:not(:disabled) { transform: perspective(680px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-3px); }
+.chip.is-tilting:not(:disabled), .chip.is-tilting:hover:not(:disabled) { transform: perspective(680px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-2px); }
+.option.is-tilting:not(:disabled), .option.is-tilting:hover:not(:disabled) { transform: perspective(680px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-2px); }
+.theme-toggle.is-tilting, .theme-toggle.is-tilting:hover { transform: perspective(680px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-2px); }
+.main-nav > a.is-tilting:not(.btn), .main-nav > a.is-tilting:not(.btn):hover { transform: perspective(680px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-2px); }
+@media (hover: none) {
+  .btn:hover:not(:disabled), .chip:hover:not(:disabled), .option:hover:not(:disabled), .theme-toggle:hover, .main-nav > a:not(.btn):hover { transform: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important; transition: none !important; scroll-behavior: auto !important;
   }
   .ambient-nebula, .hero-verse, .hero-halo, .ambient-orb { translate: none !important; transform: none !important; }
-  .scene-fallback-star, .scene-fallback-ring { animation: none !important; }
 }
