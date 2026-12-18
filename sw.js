@@ -1,8 +1,8 @@
 /* سرویس‌ورکر: فقط ظاهر سایت (HTML، CSS، JS) را برای کار بدون اینترنت نگه می‌دارد.
    فایل‌های صوتی و فونت آنلاین ذخیره نمی‌شوند. اول شبکه، و اگر قطع بود نسخه ذخیره‌شده. */
-const CACHE = "luqman-v1";
+const CACHE = "luqman-v2";
 const AUDIO_CACHE = "luqman-audio-v1";
-const SHELL = ["./", "index.html", "style.css", "script.js"];
+const SHELL = ["./", "index.html", "style.css", "script.js", "admin.html", "arabic.html"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
