@@ -1711,7 +1711,6 @@
     setupOffline();
     setupTheme();
     setupAmbient();
-    setupScene();
     window.addEventListener("hashchange", route);
     route();
   }
@@ -1790,7 +1789,7 @@
     paint();
   }
 
-  /* ================= 11. لایه سه‌بعدی: عمق، تیلت نرم، پارالاکس و نمای WebGL ================= */
+  /* ================= 11. لایه سه‌بعدی: عمق، تیلت نرم و پارالاکس ================= */
   /* پس‌زمینه لایه‌ای با پارالاکس ملایم (نشانگر موس و اسکرول) و تیلت نرم کارت‌ها با موس */
   function setupAmbient() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1824,15 +1823,22 @@
     };
     document.addEventListener("pointermove", (e) => {
       if (e.pointerType && e.pointerType !== "mouse") return;
-      const target = e.target && e.target.closest ? e.target.closest(".card") : null;
-      const el = target && !target.closest(".scene-view") && window.innerWidth >= 900 ? target : null;
+      const t = e.target && e.target.closest ? e.target : null;
+      let el = null;
+      if (t) {
+        const card = t.closest(".card");
+        const small = t.closest(".btn, .chip, .option, .main-nav > a:not(.btn), .theme-toggle, .menu-toggle");
+        if (card && window.innerWidth >= 900) el = card;
+        else if (small) el = small;
+      }
       if (el !== current) { reset(current); current = el; }
       if (!current) return;
       const r = current.getBoundingClientRect();
       if (!r.width || !r.height) return;
       const x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
       const y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
-      const max = current.classList.contains("verse-card") ? 1.1 : 4.2;
+      const smallBtn = !current.classList.contains("card");
+      const max = current.classList.contains("verse-card") ? 1.1 : (smallBtn ? 7 : 4.2);
       if (!current.classList.contains("is-tilting")) current.classList.add("is-tilting");
       current.style.setProperty("--ry", ((x - .5) * 2 * max).toFixed(2) + "deg");
       current.style.setProperty("--rx", ((.5 - y) * 2 * max).toFixed(2) + "deg");
@@ -1841,189 +1847,6 @@
     }, { passive: true });
     document.addEventListener("pointerleave", () => { reset(current); current = null; }, { passive: true });
     window.addEventListener("scroll", () => { if (current) { reset(current); current = null; } }, { passive: true });
-  }
-
-  /* نمای سه‌بعدی: صحنه تمام‌صفحه WebGL (آسمان ستاره‌ای + ستاره هشت‌پر چرخان)
-     بدون کتابخانه؛ آفلاین؛ سقف DPR؛ ذرات/لایه‌های سبک در موبایل؛ جایگزین CSS اگر WebGL نبود؛
-     با prefers-reduced-motion یک تصویر ثابت (بدون چرخش) نشان می‌دهد. */
-  function setupScene() {
-    const view = $("#sceneView"), canvas = $("#sceneCanvas"), fallback = $("#sceneFallback"), exit = $("#sceneExit");
-    if (!view || !canvas || !fallback || !exit) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const mobile = window.matchMedia("(max-width: 820px), (pointer: coarse)").matches;
-    let gl = null, program = null, uni = {}, raf = 0, running = false, startedAt = 0, usingFallback = false, lastFocus = null;
-    let px = 0, py = 0, tpx = 0, tpy = 0;
-    const VERT = "attribute vec2 a; varying vec2 vUv; void main(){ vUv = a * 0.5 + 0.5; gl_Position = vec4(a, 0.0, 1.0); }";
-    const FRAG = [
-      "#ifdef GL_FRAGMENT_PRECISION_HIGH",
-      "precision highp float;",
-      "#else",
-      "precision mediump float;",
-      "#endif",
-      "uniform float uTime; uniform vec2 uRes; uniform vec2 uPtr;",
-      "float hash21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }",
-      "float vnoise(vec2 p){ vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);",
-      "  float a = hash21(i); float b = hash21(i + vec2(1.0, 0.0)); float c = hash21(i + vec2(0.0, 1.0)); float d = hash21(i + vec2(1.0, 1.0));",
-      "  return mix(mix(a, b, f.x), mix(c, d, f.x), f.y); }",
-      "float fbm(vec2 p){ float v = 0.0; float a = 0.5; for (int i = 0; i < 4; i++) { v += a * vnoise(p); p = p * 2.03 + vec2(11.7, 5.3); a *= 0.5; } return v; }",
-      "float sdBox(vec2 p, vec2 b){ vec2 d = abs(p) - b; return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0); }",
-      "mat2 rot(float a){ float c = cos(a); float s = sin(a); return mat2(c, -s, s, c); }",
-      "void main(){",
-      "  float m = min(uRes.x, uRes.y);",
-      "  vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / m;",
-      "  float t = uTime;",
-      "  vec3 col = vec3(0.012, 0.022, 0.058);",
-      "  vec2 q = uv * 2.2 + vec2(t * 0.012, -t * 0.008) + uPtr * 0.12;",
-      "  float n1 = fbm(q + fbm(q * 1.4 + 4.2) * 0.9);",
-      "  col += vec3(0.03, 0.24, 0.24) * smoothstep(0.38, 0.95, n1) * 0.85;",
-      "  col += vec3(0.34, 0.24, 0.08) * smoothstep(0.55, 1.0, fbm(q * 1.7 + 9.1)) * 0.6;",
-      "  col += vec3(0.06, 0.08, 0.24) * smoothstep(0.4, 0.95, fbm(uv * 1.3 - 3.1 + uPtr * 0.05)) * 0.75;",
-      "  float stars = 0.0;",
-      "  for (int i = 0; i < 3; i++) {",
-      "    float fi = float(i);",
-      "    float sc = 15.0 + fi * 17.0;",
-      "    vec2 sp = uv * sc + uPtr * (0.5 + fi * 0.5) + fi * 3.7;",
-      "    vec2 cell = floor(sp);",
-      "    vec2 f = fract(sp) - 0.5;",
-      "    float rnd = hash21(cell + fi * 19.3);",
-      "    if (rnd > 0.74) {",
-      "      vec2 pos = (vec2(hash21(cell + 1.7), hash21(cell + 4.3)) - 0.5) * 0.62;",
-      "      float d = length(f - pos);",
-      "      float tw = 0.55 + 0.45 * sin(t * (1.1 + rnd * 1.6) + rnd * 40.0);",
-      "      stars += smoothstep(0.085, 0.0, d) * tw * (0.35 + 0.65 * rnd);",
-      "    }",
-      "  }",
-      "  col += vec3(0.78, 0.9, 1.0) * stars * 0.95;",
-      "  vec2 c = (uv + uPtr * 0.04) * 1.55;",
-      "  float r = length(c);",
-      "  float th = atan(c.y, c.x);",
-      "  float ang = t * 0.1;",
-      "  vec2 p = rot(ang) * c;",
-      "  vec2 p2 = rot(0.785398) * p;",
-      "  float sd = min(sdBox(p, vec2(0.3)), sdBox(p2, vec2(0.3)));",
-      "  float fill = smoothstep(0.012, -0.012, sd);",
-      "  float glow = exp(-max(sd, 0.0) * 11.0);",
-      "  float edge = smoothstep(0.014, 0.0, abs(sd));",
-      "  vec3 turq = vec3(0.28, 0.92, 0.84);",
-      "  vec3 gold = vec3(1.0, 0.82, 0.46);",
-      "  float shim = 0.5 + 0.5 * sin(r * 9.0 - ang * 2.0 + t * 0.25);",
-      "  col = mix(col, mix(turq, gold, shim) * 0.42, fill * 0.38);",
-      "  col += gold * edge * 0.95;",
-      "  col += gold * glow * 0.2;",
-      "  float petals = smoothstep(0.2, 0.9, 0.5 + 0.5 * cos(th * 8.0 + ang * 2.0));",
-      "  float inner = smoothstep(0.085, 0.115, r) * smoothstep(0.265, 0.235, r) * petals;",
-      "  col += mix(turq, gold, 0.5) * inner * 0.42;",
-      "  float core = 1.0 - smoothstep(0.0, 0.06, r);",
-      "  col += gold * core * 0.75;",
-      "  float ring1 = smoothstep(0.005, 0.0, abs(r - 0.6));",
-      "  float ring2 = smoothstep(0.004, 0.0, abs(r - 0.64));",
-      "  float ticks = step(0.66, r) * step(r, 0.71) * step(0.86, 0.5 + 0.5 * cos(th * 8.0 + ang * 2.0));",
-      "  float ticks2 = step(0.75, r) * step(r, 0.78) * step(0.6, 0.5 + 0.5 * cos(th * 16.0 - ang * 2.0));",
-      "  col += gold * (ring1 + ring2) * 0.38;",
-      "  col += turq * ticks * 0.32;",
-      "  col += gold * ticks2 * 0.26;",
-      "  col += mix(turq, gold, 0.5) * (1.0 - smoothstep(0.0, 0.54, r)) * (0.04 + 0.025 * sin(t * 0.7));",
-      "  col *= 1.0 - 0.42 * smoothstep(0.35, 1.05, r);",
-      "  col += (hash21(gl_FragCoord.xy + fract(t) * 37.0) - 0.5) * 0.012;",
-      "  gl_FragColor = vec4(max(col, 0.0), 1.0);",
-      "}",
-    ].join("\n");
-
-    function compile(type, src) {
-      const s = gl.createShader(type);
-      gl.shaderSource(s, src); gl.compileShader(s);
-      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { gl.deleteShader(s); return null; }
-      return s;
-    }
-    function initGL() {
-      try {
-        const opts = { alpha: false, antialias: !mobile, depth: false, stencil: false, preserveDrawingBuffer: false, powerPreference: "high-performance" };
-        gl = canvas.getContext("webgl", opts) || canvas.getContext("experimental-webgl", opts);
-      } catch (e) { gl = null; }
-      if (!gl) return false;
-      const vs = compile(gl.VERTEX_SHADER, VERT), fs = compile(gl.FRAGMENT_SHADER, FRAG);
-      if (!vs || !fs) { gl = null; return false; }
-      const prog = gl.createProgram(); gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
-      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { gl = null; return false; }
-      gl.useProgram(prog);
-      const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-      const loc = gl.getAttribLocation(prog, "a");
-      gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-      uni = { time: gl.getUniformLocation(prog, "uTime"), res: gl.getUniformLocation(prog, "uRes"), ptr: gl.getUniformLocation(prog, "uPtr") };
-      program = prog;
-      canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); stop(); useFallback(); }, false);
-      return true;
-    }
-    function useFallback() {
-      usingFallback = true; running = false;
-      canvas.hidden = true; fallback.hidden = false; view.classList.add("is-fallback");
-    }
-    function resize() {
-      if (!gl || usingFallback) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2);
-      const w = Math.max(1, Math.round(canvas.clientWidth * dpr));
-      const h = Math.max(1, Math.round(canvas.clientHeight * dpr));
-      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-      gl.viewport(0, 0, canvas.width, canvas.height);
-    }
-    function draw(t) {
-      if (!gl || !program) return;
-      px += (tpx - px) * .05; py += (tpy - py) * .05;
-      gl.useProgram(program);
-      gl.uniform1f(uni.time, t);
-      gl.uniform2f(uni.res, canvas.width, canvas.height);
-      gl.uniform2f(uni.ptr, px, py);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-    }
-    function loop(now) {
-      if (!running) return;
-      draw((now - startedAt) / 1000);
-      raf = requestAnimationFrame(loop);
-    }
-    function stop() { running = false; cancelAnimationFrame(raf); raf = 0; }
-    function start() {
-      if (usingFallback) return;
-      if (!gl && !initGL()) { useFallback(); return; }
-      resize();
-      if (reduce) { stop(); draw(0); return; }
-      running = true; startedAt = performance.now();
-      cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
-    }
-    function open(e) {
-      if (!view.hidden) return;
-      lastFocus = e && e.currentTarget ? e.currentTarget : document.activeElement;
-      view.hidden = false;
-      document.body.classList.add("scene-open");
-      start();
-      exit.focus({ preventScroll: true });
-    }
-    function close() {
-      if (view.hidden) return;
-      stop();
-      view.hidden = true;
-      document.body.classList.remove("scene-open");
-      if (lastFocus && lastFocus.isConnected) lastFocus.focus({ preventScroll: true });
-      lastFocus = null;
-    }
-    $$("[data-scene-open]").forEach((b) => b.addEventListener("click", open));
-    exit.addEventListener("click", close);
-    view.addEventListener("click", (e) => { if (e.target === view) close(); });
-    document.addEventListener("keydown", (e) => {
-      if (view.hidden) return;
-      if (e.key === "Escape") { e.preventDefault(); close(); }
-      else if (e.key === "Tab") { e.preventDefault(); exit.focus(); }
-    });
-    view.addEventListener("pointermove", (e) => {
-      if (e.pointerType === "touch") return;
-      tpx = (e.clientX / window.innerWidth - .5) * 2;
-      tpy = (e.clientY / window.innerHeight - .5) * 2;
-    }, { passive: true });
-    window.addEventListener("resize", () => { if (!view.hidden) { resize(); if (reduce) draw(0); } });
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) { cancelAnimationFrame(raf); raf = 0; }
-      else if (!view.hidden && running && !reduce) { startedAt = performance.now() - 1000; raf = requestAnimationFrame(loop); }
-    });
   }
 
   if (document.body.dataset.page === "admin") setupAdmin();
