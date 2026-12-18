@@ -2,21 +2,34 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
+  <script>try{if(JSON.parse(localStorage.getItem("luqman.night")))document.documentElement.dataset.theme="dark"}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060b1a'/%3E%3Cpath fill='%233fe0d0' d='M32 6l6.6 17.7L56 16l-7.7 17.4L64 32l-15.7 8.6L56 58l-17.4-7.7L32 64l-6.6-13.7L8 58l7.7-18.6L0 32l15.7-8.6L8 16l17.4 6.6z'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23f2c66d'/%3E%3C/svg%3E">
   <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f3e8d2">
+  <meta name="color-scheme" content="light dark">
   <title>پنل مدیریت | سفر با سوره لقمان</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Vazirmatn:wght@300;400;500;700;800&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Aref+Ruqaa:wght@400;700&family=Vazirmatn:wght@300;400;500;700;800&display=swap" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="admin">
+  <div class="ambient" aria-hidden="true">
+    <span class="ambient-nebula"></span>
+    <span class="ambient-stars"></span>
+    <span class="ambient-pattern"></span>
+    <span class="ambient-orb orb-1"></span>
+    <span class="ambient-orb orb-2"></span>
+    <span class="ambient-orb orb-3"></span>
+  </div>
   <header class="site-header">
     <div class="container header-inner">
       <a class="logo" href="index.html">
         <span class="logo-mark" aria-hidden="true"></span>
         <span>پنل مدیریت</span>
       </a>
+      <button class="theme-toggle" id="adminThemeToggle" type="button" aria-label="تغییر میان حالت روز و شب" aria-pressed="false"></button>
       <a class="btn btn-gold btn-small" href="index.html">بازگشت به سایت</a>
     </div>
   </header>
@@ -33,5 +46,44 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="script.js"></script>
+  <script>
+    /* کلید تم مانند سایت: luqman.night و html[data-theme="dark"] */
+    (() => {
+      "use strict";
+      const btn = document.getElementById("adminThemeToggle");
+      if (!btn) return;
+      const NS = "http://www.w3.org/2000/svg";
+      const icon = (dark) => {
+        const svg = document.createElementNS(NS, "svg");
+        svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("width", "22"); svg.setAttribute("height", "22");
+        svg.setAttribute("fill", "none"); svg.setAttribute("stroke", "currentColor"); svg.setAttribute("stroke-width", "1.8");
+        svg.setAttribute("stroke-linecap", "round"); svg.setAttribute("stroke-linejoin", "round"); svg.setAttribute("aria-hidden", "true");
+        const add = (tag, attrs) => { const n = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v)); svg.append(n); };
+        if (dark) {
+          add("circle", { cx: 12, cy: 12, r: 4 });
+          [[12, 2.5, 12, 5], [12, 19, 12, 21.5], [2.5, 12, 5, 12], [19, 12, 21.5, 12], [5.3, 5.3, 7, 7], [17, 17, 18.7, 18.7], [5.3, 18.7, 7, 17], [17, 7, 18.7, 5.3]]
+            .forEach(([x1, y1, x2, y2]) => add("line", { x1, y1, x2, y2 }));
+        } else {
+          add("path", { d: "M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" });
+        }
+        return svg;
+      };
+      const apply = (dark) => {
+        if (dark) document.documentElement.dataset.theme = "dark"; else delete document.documentElement.dataset.theme;
+        btn.replaceChildren(icon(dark));
+        btn.setAttribute("aria-pressed", String(dark));
+        btn.title = dark ? "حالت روز" : "حالت شب";
+        const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute("content", dark ? "#060b1a" : "#f3e8d2");
+      };
+      let dark = false;
+      try { dark = Boolean(JSON.parse(localStorage.getItem("luqman.night"))); } catch (e) { dark = false; }
+      apply(dark);
+      btn.addEventListener("click", () => {
+        dark = document.documentElement.dataset.theme !== "dark";
+        try { localStorage.setItem("luqman.night", JSON.stringify(dark)); } catch (e) { /* بی‌اثر */ }
+        apply(dark);
+      });
+    })();
+  </script>
 </body>
 </html>
